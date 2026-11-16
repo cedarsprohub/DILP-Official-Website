@@ -278,46 +278,98 @@ export const tracks = [
     description:
       'Research a real problem, then design the solution end to end. You finish by designing and testing a product for a real community organisation.',
     outcomes: [
-      ['Research', 'Interview people without leading them, and turn the notes into a problem worth solving.'],
-      ['Flows and structure', 'Map what a person actually does, end to end, before drawing a single screen.'],
-      ['Interface craft', 'Type, colour and spacing systems — and the states nobody remembers to design.'],
+      ['User research', 'Interview people without leading them, and turn the notes into a problem worth solving.'],
+      ['Structure and flows', 'Map what a person actually does, end to end, before drawing a single screen.'],
+      ['Figma, properly', 'Auto layout, components, variants and variables, in files someone else can pick up.'],
+      ['Visual identity', 'Colour, type and spacing as a system, with accessible contrast by default.'],
       ['Prototyping and testing', 'Put something clickable in front of a user and change it when they struggle.'],
-      ['Handoff', 'Specifications a developer can build from without guessing.'],
-      ['Capstone project', 'Research, design and test a solution for a real community organisation.'],
+      ['Case study and handoff', 'A portfolio case study, and specifications a developer can build from without guessing.'],
     ],
-    phases: phases('Guided studio work with a mentor reviewing what you produce.'),
+    phases: [
+      { weeks: 'Weeks 1–4', name: 'Discover', body: 'Research the problem with the people who have it, then define what is worth solving.' },
+      { weeks: 'Weeks 5–8', name: 'Design', body: 'Structure, wireframes, visual identity and the system that holds them together.' },
+      { weeks: 'Weeks 9–10', name: 'Prototype', body: 'Deeper Figma, and a prototype that behaves like the real thing.' },
+      { weeks: 'Weeks 11–12', name: 'Test & present', body: 'Usability testing, iteration, the case study and Demo Day.' },
+    ],
     curriculum: [
-      ['Finding the real problem', 'Weeks 1–3', [
-        'Interview people without leading them',
-        'Turn messy notes into a problem statement',
-        'Say clearly what you are not solving',
+      ['Understanding the problem and the user', 'Week 1', [
+        'What a product designer actually does, and where design sits in a product team',
+        'Design thinking end to end: empathise, define, ideate, prototype, test',
+        'Reading a brief: who is affected, what they struggle to do, what success looks like',
+        'Exercise: write the problem you think you are solving, in one sentence',
       ]],
-      ['Structure before surface', 'Weeks 4–5', [
-        'Map the flow a person takes end to end',
-        'Wireframe fast, and throw work away',
-        'Test an idea before it is pretty',
+      ['User research in practice', 'Week 2', [
+        'Planning research: decide what you need to learn before you design anything',
+        'Interviewing without leading: open questions, silence, and following the story',
+        'Surveys and competitive reviews, and what each one is good for',
+        'Synthesising messy notes into themes, and themes into user personas',
       ]],
-      ['Interface craft', 'Weeks 6–8', [
-        'Build a type, colour and spacing system and stick to it',
-        'Design the empty, loading and error states, not just the happy one',
-        'Make a prototype people can actually click',
+      ['Defining the solution', 'Week 3', [
+        'Journey mapping what a person does today, step by step, frustrations included',
+        'Writing a sharp problem statement and the “How might we” questions that follow',
+        'Ideation: crazy eights, sketching in rounds, building on other people’s ideas',
+        'Choosing what to build, and saying clearly what you are not solving',
       ]],
-      ['Designing with constraints', 'Weeks 9–10', [
-        'Design for a low-end phone and a bad connection',
-        'Meet accessibility requirements by default',
-        'Hand off to a developer so they do not have to guess',
+      ['Structure before screens', 'Week 4', [
+        'Information architecture: grouping and naming things the way people expect',
+        'User flows from entry to done, including the ways it goes wrong',
+        'Paper wireframing fast, in volume, and throwing most of it away',
+        'Exercise: sketch three different structures for the same flow',
       ]],
-      ['Capstone: design it end to end', 'Weeks 11–12', [
-        'Research, design and test a solution for a real organisation',
-        'Defend your decisions with evidence',
-        'Present to the people who will use it',
+      ['From blueprint to digital: Figma essentials', 'Week 5', [
+        'Frames, pages and a layer structure that stays navigable',
+        'Auto layout, constraints and resizing behaviour',
+        'Turning your paper wireframes into clean digital ones',
+        'File hygiene: naming, grouping and version history someone else can follow',
+      ]],
+      ['Layout, hierarchy and spacing', 'Week 6', [
+        'Grids and spacing scales, and why consistent spacing reads as quality',
+        'Visual hierarchy: what the eye should reach first, second and third',
+        'Designing for a small screen first, then widening',
+        'Exercise: rebuild a wireframe to a strict spacing scale',
+      ]],
+      ['Creating a visual identity', 'Week 7', [
+        'Colour in practice: palettes, semantic colour, and when to stop adding',
+        'Typography: type scales, pairing, line length and line height',
+        'Accessibility as a requirement: contrast ratios, touch targets, text sizing',
+        'Your first high-fidelity mockups, carrying a real visual brand',
+      ]],
+      ['Style guides and design systems', 'Week 8', [
+        'Design tokens: colour, type, spacing and radius as named decisions',
+        'Components and variants, so a change in one place lands everywhere',
+        'Documenting usage so someone else can design with your system',
+        'Building the style guide your capstone will run on',
+      ]],
+      ['Going deeper with Figma', 'Week 9', [
+        'Advanced components: variants, properties and nested instances',
+        'Variables and modes, including light and dark',
+        'The states nobody remembers: empty, loading, error and success',
+        'Working in a shared file without standing on each other',
+      ]],
+      ['Interactive prototypes', 'Week 10', [
+        'Linking flows so a prototype behaves like the real product',
+        'Transitions and smart animate that communicate rather than decorate',
+        'Conditional logic and simple variables for realistic interactions',
+        'Getting a prototype to the point where a stranger can use it unaided',
+      ]],
+      ['Usability testing and iteration', 'Week 11', [
+        'Writing a test plan: the tasks, the success criteria, and what you will not prompt',
+        'Running a moderated session: watching rather than guiding',
+        'Turning what you saw into a prioritised list of changes',
+        'Making the changes, then testing whether they worked',
+      ]],
+      ['Capstone, case study and handoff', 'Week 12', [
+        'Finishing the capstone for your partner organisation',
+        'Writing the case study: the problem, your decisions, and the evidence behind them',
+        'Handing off to a developer: specs, assets and the behaviour of every state',
+        'Presenting the work at Demo Day',
       ]],
     ],
     capstone:
       'Every track ends the same way: a real brief from a real organisation. On this track you research the problem with the people who have it, design the solution, test it with them, and hand a developer something they can build. It goes in your portfolio — and it is the work we introduce you with.',
     goodFit: goodFit('Notice when something is badly made and want to know why'),
     requirements: REQUIREMENTS,
-    tools: ['Figma', 'FigJam', 'Maze', 'Google Forms', 'Notion', 'Pen & paper', 'Contrast checkers', 'Design tokens'],
+    tools: ['Figma', 'Figma variables', 'FigJam', 'Maze', 'Google Forms', 'Notion', 'Pen & paper', 'Contrast checkers'],
   },
 
   /* ---------------------------------------------------------------- 5 */
