@@ -406,9 +406,10 @@ function articlePage(a) {
     }
     if (kind === 'quote') return `<blockquote class="prose__quote">${esc(b[1])}</blockquote>`;
     if (kind === 'figure') {
+      // b[3] is still carried in the data as a note to editors; it is no
+      // longer printed under the picture.
       return `<figure class="prose__figure">
             <img src="${base}assets/img/${esc(b[1])}" alt="${esc(b[2])}" loading="lazy">
-            <figcaption>${esc(b[3])}</figcaption>
           </figure>`;
     }
     return `<p>${esc(b[1])}</p>`;
@@ -458,10 +459,6 @@ ${header(base, 'leadership')}
 
       ${a.image ? `<figure class="article-intro__figure">
         <img src="${base}assets/img/${a.image}" alt="${esc(a.imageAlt)}">
-        <figcaption>
-          <span>${esc(a.captionLeft)}</span>
-          <span>${esc(a.captionRight)}</span>
-        </figcaption>
       </figure>` : ''}
     </div>
   </section>
@@ -507,7 +504,7 @@ ${header(base, 'leadership')}
           <p class="reflection__follow">${esc(a.reflection.followUp)}</p>
         </div>
 
-        <p class="prose__closing">${esc(a.closing)}</p>
+        ${a.closing ? `<p class="prose__closing">${esc(a.closing)}</p>` : ''}
 
         ${a.about ? `<aside class="about-speaker">
           <span class="editorial__label">ABOUT THE SPEAKER</span>

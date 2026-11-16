@@ -411,8 +411,6 @@ export const fullArticles = {
       ],
       followUp: 'At your next check-in, ask: did the feedback change what I build next?',
     },
-    closing:
-      'We thank NLNG and the Catalyst Cove team for this experience and for the opportunity to inspire our community.',
     credit: 'DILP by Cedars',
   },
 };
