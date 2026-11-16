@@ -1,5 +1,5 @@
 /* =========================================================================
-   DILP landing page — interactions
+   DILP landing page: interactions
    ========================================================================= */
 (function () {
   'use strict';
@@ -7,7 +7,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* -----------------------------------------------------------------------
-     Marquees — clone the track so the -100% loop is seamless.
+     Marquees: clone the track so the -100% loop is seamless.
      One clone is enough because the animation translates a single track by
      its own full width; the duplicate sits directly behind it.
      -------------------------------------------------------------------- */
@@ -45,7 +45,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     Programmes dropdown — click to toggle, hover to preview on pointer
+     Programmes dropdown: click to toggle, hover to preview on pointer
      devices, Escape / outside click to close.
      -------------------------------------------------------------------- */
   function setUpDropdown() {
@@ -161,7 +161,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     Testimonial carousel — responsive slides-per-view, arrows, dots,
+     Testimonial carousel: responsive slides-per-view, arrows, dots,
      keyboard arrows and touch swipe.
      -------------------------------------------------------------------- */
   function setUpCarousel() {
@@ -265,7 +265,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     Video lightbox — embeds the Vimeo player on open, tears it down on close
+     Video lightbox: embeds the Vimeo player on open, tears it down on close
      so the video stops playing.
      -------------------------------------------------------------------- */
   function vimeoEmbedUrl(value) {
@@ -354,7 +354,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     Stat counters — count up once the tile scrolls into view
+     Stat counters: count up once the tile scrolls into view
      -------------------------------------------------------------------- */
   function setUpCounters() {
     var counters = document.querySelectorAll('[data-count-to]');
@@ -419,7 +419,7 @@
   /* -------------------------------------------------------------------- */
 
   /* -----------------------------------------------------------------------
-     Logo — fall back to the text wordmark if the image file is missing
+     Logo: fall back to the text wordmark if the image file is missing
      -------------------------------------------------------------------- */
   function setUpLogos() {
     document.querySelectorAll('.logo__img').forEach(function (img) {
@@ -479,8 +479,9 @@
   }
 
   /* -----------------------------------------------------------------------
-     Donation enquiry — no backend, so the form composes an email to the
-     partnerships address with whatever the person filled in.
+     Donation enquiry: posts the form to the Python service in api/, which
+     emails it to the partnerships address. Nothing depends on the visitor
+     having a mail client set up.
      -------------------------------------------------------------------- */
   function setUpDonationForm() {
     var form = document.querySelector('[data-donation-form]');

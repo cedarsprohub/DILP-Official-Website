@@ -1,7 +1,7 @@
-# DILP — Cedars Productivity Centre
+# DILP: Cedars Productivity Centre
 
 Static build of the DILP landing page from Figma
-(`Cedars Site 2.0`, node `2029:9915` — "DILP LANDING — Redesign").
+(`Cedars Site 2.0`, node `2029:9915`, page "DILP LANDING / Redesign").
 
 ```
 index.html         the landing page, 17 sections in the Figma order
@@ -14,7 +14,7 @@ script.js          marquees, nav, accordions, carousel, lightbox, reveal,
 assets/img/        photos, exported from Figma and converted to WebP
 assets/svg/        icons, dots, separators and card illustrations
 content/           curriculum copy in Markdown, for review
-tools/             page generator (optional — the site serves as static files)
+tools/             page generator (optional, the site serves as static files)
 ```
 
 ## Applications are closed
@@ -31,7 +31,7 @@ Nothing on the site invites an application now. Buttons that used to say
 
 `tools/chrome.mjs` holds the ticker, header and footer used by every generated
 page, so the navigation cannot drift between them. **`index.html` is not
-generated** — it has the same chrome pasted in, so if you change `chrome.mjs`,
+generated**. It has the same chrome pasted in, so if you change `chrome.mjs`,
 re-paste into `index.html` or regenerate it by hand.
 
 ```bash
@@ -45,7 +45,7 @@ is the one article written out in full, both from the Figma designs. Topic
 chips and the search box filter the grid client-side.
 
 The design shows six article cards, but only one article exists. The other five
-render as designed and are **not links** — they read "Coming soon" with a
+render as designed and are **not links**: they read "Coming soon" with a
 desaturated photo, so the hub has no dead ends. Add a page, set
 `published: true` on that entry in `tools/articles.data.mjs`, and the card
 becomes a link.
@@ -73,14 +73,14 @@ Claude Code can start the same server on port 4322 on its own.
 | Black announcement bar | Infinite left-scrolling marquee; pauses on hover/focus |
 | Yellow track bar | Same marquee, reversed direction, faster |
 | Header | Sticky, gains a shadow once you scroll |
-| "Programmes" | Dropdown listing the seven tracks — click, hover, Esc and outside-click all close it |
+| "Programmes" | Dropdown listing the seven tracks; click, hover, Esc and outside-click all close it |
 | Hamburger (≤980px) | Full mobile menu, animates to an X |
 | "Why choose DILP?" | Accordion, one panel open at a time, height animates |
 | FAQ | Second, independent accordion with the same behaviour |
-| "In their own words" | Carousel — 2 cards on desktop, 1 on mobile; arrows, dots, keyboard arrows, touch swipe; arrows disable at the ends |
+| "In their own words" | Carousel: 2 cards on desktop, 1 on mobile; arrows, dots, keyboard arrows, touch swipe; arrows disable at the ends |
 | Cohort One stats | Count up from zero when scrolled into view |
 | Play button | Opens the Vimeo lightbox and autoplays (Esc / backdrop / × to close, body scroll locked, iframe torn down so playback stops) |
-| Buttons | Every filled button lightens its own fill on hover — `color-mix(in srgb, <fill> 82%, #fff)`, set once via `--btn-hover`, with a hex fallback for older engines. The two white buttons (outline, quiz) can't get lighter, so they lift and pick up a shadow instead |
+| Buttons | Every filled button lightens its own fill on hover using `color-mix(in srgb, <fill> 82%, #fff)`, set once via `--btn-hover`, with a hex fallback for older engines. The two white buttons (outline, quiz) can't get lighter, so they lift and pick up a shadow instead |
 | Cards, tiles | Hover lifts, image zooms, arrow nudges, illustration shapes shift |
 | Sections | Fade-and-rise on scroll, staggered across siblings in a row |
 | Anchors | Smooth scroll that clears the sticky header |
@@ -89,7 +89,7 @@ All motion is disabled under `prefers-reduced-motion: reduce`.
 
 ## Responsive
 
-The page is **full-bleed** — there is no max-width on `.shell`, so content
+The page is **full-bleed**: there is no max-width on `.shell`, so content
 fills the viewport at every size and only the gutters hold it off the edge
 (60px, rising to 76px above 1700px and 104px above 2100px, dropping to 40px
 below 1360px and 20px below 760px).
@@ -104,17 +104,17 @@ unreasonably tall on a 2560px display are capped: hero media 720px, video card
 560px, wide gallery tile 620px.
 
 Checked for horizontal overflow at 320, 360, 375, 414, 600, 768, 820, 900,
-1024, 1085, 1200, 1440, 1920 and 2560px — none at any width. Breakpoints:
+1024, 1085, 1200, 1440, 1920 and 2560px, none at any width. Breakpoints:
 
-- **1360px** — gutters drop to 40px, hero headline and media shrink.
-- **1120px** — promo cluster, "why", evidence, journey, FAQ and opportunity
+- **1360px**: gutters drop to 40px, hero headline and media shrink.
+- **1120px**: promo cluster, "why", evidence, journey, FAQ and opportunity
   rows stack; the 3-up card grids go 2-up.
-- **980px** — desktop nav swaps for the hamburger menu; hero stacks; the
+- **980px**: desktop nav swaps for the hamburger menu; hero stacks; the
   featured track card and the 2-up track grid go full width.
-- **760px** — single column throughout, tighter type scale, 20px gutters,
+- **760px**: single column throughout, tighter type scale, 20px gutters,
   carousel shows one card with working arrows and dots.
 
-Where a row stacks, the stacked children reset to `flex: 0 0 auto` — in a
+Where a row stacks, the stacked children reset to `flex: 0 0 auto`; in a
 column, `flex-basis` would otherwise size their *height*.
 
 The "what you leave with" illustrations use a **container query** rather than a
@@ -128,8 +128,8 @@ the desktop left-to-right order.
 ## Track pages
 
 Seven pages under `tracks/`, built from the Figma design
-**"Track Page — Cybersecurity & Digital Safety"** (node `2012:9321`), which is
-the only track screen that was pulled — the other four reuse its layout with
+**"Track Page: Cybersecurity & Digital Safety"** (node `2012:9321`), which is
+the only track screen that was pulled; the other four reuse its layout with
 their own content, as agreed.
 
 Section order, matching the design: hero → *What you will learn* (six cards) →
@@ -147,7 +147,7 @@ Two sections are additions rather than transcriptions:
 
 ### Editing them
 
-The pages are plain static HTML — serving them needs no build. They are
+The pages are plain static HTML, so serving them needs no build. They are
 generated so the seven stay identical in everything but content:
 
 ```bash
@@ -183,8 +183,8 @@ generated file by hand works too, but the next run overwrites it.
 
 ## Programme length
 
-**Every track runs 12 weeks.** This is set in one place — `WEEKS` in
-`tools/tracks.data.mjs` — and flows into each track page's ticker, hero meta,
+**Every track runs 12 weeks.** This is set in one place, `WEEKS` in
+`tools/tracks.data.mjs`, and flows into each track page's ticker, hero meta,
 "How the 12 weeks run" heading, module week ranges and cross-links. The landing
 page states it in its own markup (ticker, hero, FAQ, opportunity card, track
 cards); those are hand-edited, so grep for `12 week` if the number ever changes.
@@ -209,8 +209,8 @@ marks which cohort a track came from.
 
 ## Headshots
 
-The circular avatars — four in the hero's "200+" row, two on the testimonials
-and five in the closing band — are cropped from `gallery-4.webp`, the full
+The circular avatars, four in the hero's "200+" row, two on the testimonials
+and five in the closing band, are cropped from `gallery-4.webp`, the full
 cohort group photograph. Ten different people, 160×160 each, framed on the
 face. No stock portraits remain on the site.
 
@@ -222,7 +222,7 @@ this file's history, or pick fresh ones and export at 160×160.
 `assets/img/dilp-logo.png` is the supplied wordmark trimmed to its ink
 (217x93 → **186x68**, transparent), used in both the header and the footer.
 Sizing is by height with `width: auto`, so swapping in an SVG later needs no
-CSS change — just the two `src`s.
+CSS change, just the two `src`s.
 
 The mark is amber, so on the white header it sits on a **brand-blue (#0040A1)
 plate** (`.logo__plate`): padding `7px 12px`, radius `12px`, logo `30px` tall,
@@ -234,7 +234,7 @@ and the logo runs at `32px`. If the file ever goes missing, `setUpLogos()` in
 ## Video
 
 The lightbox plays Vimeo **1223765380** ("Directors Message"). The id lives in
-one place — `data-vimeo` on `<div class="lightbox">` — and `vimeoEmbedUrl()` in
+one place, `data-vimeo` on `<div class="lightbox">`, and `vimeoEmbedUrl()` in
 `script.js` builds the player URL with the same parameters as the supplied
 embed code (`badge=0&autopause=0&player_id=0&app_id=58479`) plus
 `autoplay=1&title=0&byline=0&portrait=0`. A bare id, a `vimeo.com/123456789`
@@ -251,7 +251,7 @@ height as well as its 920px width so a 4:3 player always fits on screen.
   `mailto:hello@cedarsprohub.com`. Swap in the real application form,
   partnership form and privacy/terms URLs.
 - **Track quiz.** "Take the 2-minute quiz" currently jumps to the tracks
-  section — point it at the quiz when it exists.
+  section; point it at the quiz when it exists.
 
 ## Copy written to fill gaps in the design
 
@@ -259,7 +259,7 @@ height as well as its 920px width so a 4:3 player always fits on screen.
 for the Cybersecurity screen, so the outcomes, phase blurbs, capstone paragraph,
 tools and the "good fit" line for the other six tracks are drafted to match its
 shape. **Every track's curriculum modules are drafted**, including
-Cybersecurity's — see `content/curriculum.md`, which is the readable copy of the
+Cybersecurity's; see `content/curriculum.md`, which is the readable copy of the
 same text in `tools/tracks.data.mjs`. None of it has been checked against what
 is actually taught.
 
@@ -276,7 +276,7 @@ from on-page copy ("MENTOR-LED · PROJECT-BASED", "FIVE TRACKS TO CHOOSE FROM",
 
 ## Two inconsistencies carried over from the design
 
-1. The stats block has **two "32 GRADUATED" tiles** — one in the 2×2 grid and
+1. The stats block has **two "32 GRADUATED" tiles**: one in the 2×2 grid and
    one full-width below it. Built as designed; delete the second tile or give it
    its own metric.
 2. The announcement bar says **12 WEEKS** while the hero and FAQ say **fourteen
@@ -285,7 +285,7 @@ from on-page copy ("MENTOR-LED · PROJECT-BASED", "FIVE TRACKS TO CHOOSE FROM",
 ## Images
 
 Figma exports came down at up to 4096px (≈153 MB total). They are resized to the
-largest size the layout uses and saved as WebP — 1.9 MB for the whole page. The
+largest size the layout uses and saved as WebP, 1.9 MB for the whole page. The
 originals are still in Figma if a larger size is ever needed.
 # DILP-Official-Website
 # DILP-Official-Website

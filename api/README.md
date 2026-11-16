@@ -93,12 +93,12 @@ All of it comes from the environment. See `.env.example`.
 
 ### Getting SMTP credentials
 
-- **Google Workspace** — `smtp.gmail.com`, port 587, `starttls`. Turn on
+- **Google Workspace**: `smtp.gmail.com`, port 587, `starttls`. Turn on
   2-step verification for the sending account, then create an **App Password**
   and use that as `SMTP_PASSWORD`. An ordinary account password is rejected.
-- **Microsoft 365** — `smtp.office365.com`, port 587, `starttls`. SMTP AUTH
+- **Microsoft 365**: `smtp.office365.com`, port 587, `starttls`. SMTP AUTH
   has to be enabled for the mailbox in the admin centre.
-- **Zoho** — `smtp.zoho.com`, port 465, `ssl`.
+- **Zoho**: `smtp.zoho.com`, port 465, `ssl`.
 
 Send **from** a mailbox on your own domain, not from a Gmail address. Mail
 claiming to come from a domain it was not sent by usually lands in spam.
@@ -108,7 +108,7 @@ claiming to come from a domain it was not sent by usually lands in spam.
 Vercel turns each `api/*.py` file into a function by filename, so there is no
 start command and no `vercel.json` to write. Two things have to be right:
 
-1. **The project root must be this folder** — the one holding `index.html`,
+1. **The project root must be this folder**: the one holding `index.html`,
    `api/` and `requirements.txt`. If the Vercel project points at the
    repository root instead, set *Settings → General → Root Directory* to
    `dilp`. Without that the build never sees `api/`, and every POST is a 404.
@@ -118,9 +118,9 @@ start command and no `vercel.json` to write. Two things have to be right:
 
 After deploying, open `https://<your-site>/api/healthz` in a browser:
 
-- `{"ok":true,"missing":[]}` — it can send; any failure is SMTP itself
-- `{"ok":false,"missing":[...]}` — those variables are still unset
-- **404** — the function is not deployed; check the root directory above
+- `{"ok":true,"missing":[]}`: it can send; any failure is SMTP itself
+- `{"ok":false,"missing":[...]}`: those variables are still unset
+- **404**: the function is not deployed; check the root directory above
 
 `SMTP_TIMEOUT` defaults to 8 seconds to stay inside Vercel's 10-second
 function limit on the Hobby plan. A slow mail server would otherwise have the
@@ -133,7 +133,7 @@ uvicorn api._service:app --host 0.0.0.0 --port $PORT
 ```
 
 On Render, Railway or Fly: that start command, plus the environment variables
-in the dashboard. **Never commit `.env`** — `.gitignore` already excludes it.
+in the dashboard. **Never commit `.env`**. `.gitignore` already excludes it.
 
 ## If sending fails
 

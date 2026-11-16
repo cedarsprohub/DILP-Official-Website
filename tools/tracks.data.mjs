@@ -1,5 +1,5 @@
 /* =========================================================================
-   Track page content — the single source for the generated track pages.
+   Track page content: the single source for the generated track pages.
    Edit here, then run:  node tools/build-site.mjs
    =========================================================================
 
@@ -38,7 +38,7 @@ function phases(practiceCopy) {
 
 /** The "What you need to start" column is the same on every track. */
 const REQUIREMENTS = [
-  'No prior tech experience — we start from the fundamentals',
+  'No prior tech experience needed. We start from the fundamentals',
   'A laptop, or willingness to use a shared programme device',
   'Reliable availability for weekly sessions and mentor reviews',
   'A completed application before the cohort closes',
@@ -71,7 +71,7 @@ export const tracks = [
     description:
       'Learn how attacks actually happen, then practise defending against them in supervised lab work. You finish by securing a system for a real community organisation.',
     outcomes: [
-      ['Threat fundamentals', 'How common attacks work — phishing, malware, weak credentials and misconfiguration.'],
+      ['Threat fundamentals', 'How common attacks work: phishing, malware, weak credentials and misconfiguration.'],
       ['Securing systems', 'Harden accounts, devices and networks using controls you can apply the same day.'],
       ['Monitoring & detection', 'Read logs, spot anomalies and recognise an incident before it spreads.'],
       ['Incident response', 'Contain, document and report an incident using a repeatable checklist.'],
@@ -107,7 +107,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you run a security assessment on a live system, fix what you find, and hand over documentation the organisation can actually use. It goes in your portfolio — and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you run a security assessment on a live system, fix what you find, and hand over documentation the organisation can actually use. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Are curious about how systems break and how to protect them'),
     requirements: REQUIREMENTS,
     tools: ['Wireshark', 'Nmap', 'Kali Linux', 'Burp Suite', 'VirtualBox', 'Linux CLI', 'Password managers', 'Incident report templates'],
@@ -123,7 +123,7 @@ export const tracks = [
     tagClass: 'tag--core-blue',
     image: 'track-frontend-hero.webp',
     imageAlt: 'Two DILP participants writing code side by side on their laptops.',
-    cardBlurb: 'Build the screens people actually use — responsive, accessible and fast.',
+    cardBlurb: 'Build the screens people actually use: responsive, accessible and fast.',
     description:
       'An intensive, hands-on track in building modern, responsive and user-friendly websites and web applications. You learn to turn ideas, designs and user needs into engaging digital experiences using HTML, CSS, JavaScript and React.',
     overview: [
@@ -202,7 +202,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you take a design or a rough idea, build the interface, test it on a low-end phone and a slow connection, and deploy it where the organisation can use it. It goes in your portfolio — and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you take a design or a rough idea, build the interface, test it on a low-end phone and a slow connection, and deploy it where the organisation can use it. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Like making things people can see, click and use'),
     requirements: REQUIREMENTS,
     tools: ['HTML', 'CSS', 'JavaScript', 'React', 'Git & GitHub', 'Figma', 'Chrome DevTools', 'Netlify'],
@@ -258,7 +258,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you build the services and data behind a tool a real organisation needs, deploy it, and document it well enough that the next person can maintain it. It goes in your portfolio — and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you build the services and data behind a tool a real organisation needs, deploy it, and document it well enough that the next person can maintain it. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Would rather understand how the thing works than how it looks'),
     requirements: REQUIREMENTS,
     tools: ['Python', 'PostgreSQL', 'Git & GitHub', 'Postman', 'Docker', 'Linux CLI', 'REST APIs', 'Render'],
@@ -366,7 +366,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you research the problem with the people who have it, design the solution, test it with them, and hand a developer something they can build. It goes in your portfolio — and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you research the problem with the people who have it, design the solution, test it with them, and hand a developer something they can build. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Notice when something is badly made and want to know why'),
     requirements: REQUIREMENTS,
     tools: ['Figma', 'Figma variables', 'FigJam', 'Maze', 'Google Forms', 'Notion', 'Pen & paper', 'Contrast checkers'],
@@ -473,7 +473,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you design the identity a community organisation will actually use — the mark, the palette, the type and the templates — and hand over files they can keep working with. It goes in your portfolio — and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you design the identity a community organisation will actually use (the mark, the palette, the type and the templates) and hand over files they can keep working with. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Notice bad spacing, crooked layouts and ugly posters'),
     requirements: REQUIREMENTS,
     tools: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Canva', 'Colour theory', 'Type pairing', 'Print specs', 'Brand guidelines'],
@@ -603,7 +603,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you find the task somebody does by hand every week, automate it, and hand over something that keeps running after you leave. It goes in your portfolio — and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you find the task somebody does by hand every week, automate it, and hand over something that keeps running after you leave. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Keep thinking there must be a faster way to do this'),
     requirements: REQUIREMENTS,
     tools: ['ChatGPT', 'Claude', 'Python', 'n8n', 'Zapier', 'APIs', 'Google Sheets', 'Prompt patterns'],
@@ -688,7 +688,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you scope a question with the organisation, do the analysis, sanity-check it against what they already know, and present findings they can act on. It goes in your portfolio — and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you scope a question with the organisation, do the analysis, sanity-check it against what they already know, and present findings they can act on. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Want to know whether something is actually true, not just plausible'),
     requirements: REQUIREMENTS,
     tools: ['Excel', 'SQL', 'Python', 'pandas', 'Power BI', 'Google Sheets', 'Jupyter', 'Data storytelling'],
@@ -704,7 +704,7 @@ export const tracks = [
     tagClass: 'tag--media',
     image: 'track-social-hero.webp',
     imageAlt: 'DILP participants setting up a camera to shoot content.',
-    cardBlurb: 'Build a brand people follow — strategy, content and campaigns that convert.',
+    cardBlurb: 'Build a brand people follow: strategy, content and campaigns that convert.',
     description:
       'Build powerful digital brands and drive measurable growth. You learn to craft brand narratives, produce high-performing video and visual content, run data-driven campaigns and turn audiences into communities.',
     overview: [
@@ -714,7 +714,7 @@ export const tracks = [
     careers: ['Social Media Manager', 'Content Creator', 'Content Strategist', 'Community Manager', 'Digital Marketing Executive', 'Influencer Marketing Specialist'],
     outcomes: [
       ['Social media strategy', 'Develop and execute comprehensive social media strategies for businesses and personal brands.'],
-      ['Content production', 'Plan, script, create and edit engaging content — short-form video, carousels, reels and brand visuals.'],
+      ['Content production', 'Plan, script, create and edit engaging content: short-form video, carousels, reels and brand visuals.'],
       ['Content calendars', 'Build and manage content calendars aligned with business goals.'],
       ['Analytics and ROI', 'Use analytics and insights to measure ROI, audience growth, engagement and conversion.'],
       ['Brand voice and targeting', 'Build brand voice, positioning and audience targeting strategies.'],
@@ -794,7 +794,7 @@ export const tracks = [
       ]],
     ],
     capstone:
-      'Every track ends the same way: a real brief from a real organisation. On this track you plan and run a full social campaign — objectives, content calendar, the posts and video themselves, and a paid push — then report on what it actually moved. It goes in your portfolio, and it is the work we introduce you with.',
+      'Every track ends the same way: a real brief from a real organisation. On this track you plan and run a full social campaign: objectives, content calendar, the posts and video themselves, and a paid push, then report on what it actually moved. It goes in your portfolio, and it is the work we introduce you with.',
     goodFit: goodFit('Like telling a brand’s story and watching an audience grow'),
     requirements: REQUIREMENTS,
     tools: ['Canva', 'CapCut', 'ChatGPT', 'Buffer', 'Notion', 'Meta Ads Manager', 'Google Analytics', 'Descript'],

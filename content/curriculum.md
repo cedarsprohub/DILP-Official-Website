@@ -1,4 +1,4 @@
-# DILP track curricula — draft for review
+# DILP track curricula: draft for review
 
 Structure: **modules + outcomes**. Each track gets 5 modules; each module has a
 name, the weeks it covers, and three outcomes written as things a participant
@@ -9,13 +9,13 @@ Every track runs **12 weeks**.
 
 **This content is drafted, not supplied.** The Figma track screens carry only a
 one-line description per track, so the modules below are written from what the
-designs already state — 12 weeks, onsite in Bonny Island, mentor-led,
+designs already state: 12 weeks, onsite in Bonny Island, mentor-led,
 project-based, ending in a capstone for a real community organisation. Please
 correct anything that misstates what you actually teach before this goes live.
 
 ---
 
-## Cybersecurity & Digital Safety — 12 weeks
+## Cybersecurity & Digital Safety: 12 weeks
 
 **1. How systems get broken into** · weeks 1–3
 - Read a network diagram and say where it is weakest
@@ -44,7 +44,7 @@ correct anything that misstates what you actually teach before this goes live.
 
 ---
 
-## Front-End Development — 12 weeks
+## Front-End Development: 12 weeks
 
 **1. The web, properly** · weeks 1–3
 - Write semantic HTML and CSS you can still read in a month
@@ -73,7 +73,7 @@ correct anything that misstates what you actually teach before this goes live.
 
 ---
 
-## Back-End Development — 12 weeks
+## Back-End Development: 12 weeks
 
 **1. Programming foundations** · weeks 1–3
 - Write functions and data structures you can test
@@ -102,7 +102,7 @@ correct anything that misstates what you actually teach before this goes live.
 
 ---
 
-## Product Design — 12 weeks
+## Product Design: 12 weeks
 
 **1. Finding the real problem** · weeks 1–3
 - Interview people without leading them
@@ -131,7 +131,7 @@ correct anything that misstates what you actually teach before this goes live.
 
 ---
 
-## Graphic Design — 12 weeks
+## Graphic Design: 12 weeks
 
 **1. Seeing like a designer** · weeks 1–3
 - Compose a layout that leads the eye where you want it
@@ -160,7 +160,7 @@ correct anything that misstates what you actually teach before this goes live.
 
 ---
 
-## AI & Automation — 12 weeks
+## AI & Automation: 12 weeks
 
 **1. What these tools actually do** · weeks 1–3
 - Explain in plain language what a model is doing
@@ -189,7 +189,7 @@ correct anything that misstates what you actually teach before this goes live.
 
 ---
 
-## Data Analytics — 12 weeks
+## Data Analytics: 12 weeks
 
 **1. Getting to clean data** · weeks 1–3
 - Work a spreadsheet properly before reaching for anything heavier

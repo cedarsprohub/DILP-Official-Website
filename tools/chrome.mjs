@@ -45,7 +45,7 @@ export const ENQUIRY_ENDPOINT = '/api/donation-enquiry';
 
 /* -------------------------------------------------------------------------
    Paystack payment links. Paste the live payment-page URL between the
-   quotes — nothing else needs changing; the "Give now" section on
+   quotes. Nothing else needs changing; the "Give now" section on
    get-involved.html picks them up on the next `node tools/build-site.mjs`.
    A currency left blank renders as a disabled "link coming soon" button
    instead of a dead link, so the page is safe to ship before they exist.

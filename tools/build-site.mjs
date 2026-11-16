@@ -8,7 +8,7 @@
 
    Run:  node tools/build-site.mjs
 
-   The site still needs no build to serve — this only keeps the shared
+   The site still needs no build to serve. This only keeps the shared
    header, footer and ticker identical across pages. Commit the output.
    ========================================================================= */
 
@@ -41,7 +41,7 @@ function finalCta(base) {
         <span>someone could have shipped something.</span>
       </h2>
 
-      <p class="final__sub reveal">Applications for Cohort 2 are closed. You can still help the next cohort happen — partner with the programme or support a place.</p>
+      <p class="final__sub reveal">Applications for Cohort 2 are closed. You can still help the next cohort happen: partner with the programme or support a place.</p>
 
       <div class="final__ctas reveal">
         <a class="btn btn--yellow btn--pill-12" href="${base}get-involved.html">Get involved</a>
@@ -67,7 +67,7 @@ function trackPage(t) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-${head(base, `${t.name} — DILP | Cedars Productivity Centre`, t.description, t.image)}
+${head(base, `${t.name} | DILP | Cedars Productivity Centre`, t.description, t.image)}
 </head>
 <body>
 
@@ -175,7 +175,7 @@ ${header(base, 'programmes', t.slug)}
           <div class="accordion__panel" id="module-${i + 1}" role="region">
             <div>
               <ul class="curriculum__outcomes">
-                ${outcomes.map((o) => `<li><span aria-hidden="true">—</span>${esc(o)}</li>`).join('\n                ')}
+                ${outcomes.map((o) => `<li><span aria-hidden="true">–</span>${esc(o)}</li>`).join('\n                ')}
               </ul>
             </div>
           </div>
@@ -200,13 +200,13 @@ ${header(base, 'programmes', t.slug)}
         <div class="fit__col reveal">
           <h3>A good fit if you…</h3>
           <ul>
-            ${t.goodFit.map((item) => `<li><span aria-hidden="true">—</span>${esc(item)}</li>`).join('\n            ')}
+            ${t.goodFit.map((item) => `<li><span aria-hidden="true">–</span>${esc(item)}</li>`).join('\n            ')}
           </ul>
         </div>
         <div class="fit__col reveal">
           <h3>What you need to start</h3>
           <ul>
-            ${t.requirements.map((item) => `<li><span aria-hidden="true">—</span>${esc(item)}</li>`).join('\n            ')}
+            ${t.requirements.map((item) => `<li><span aria-hidden="true">–</span>${esc(item)}</li>`).join('\n            ')}
           </ul>
         </div>
       </div>
@@ -543,7 +543,7 @@ ${footer(base)}
 
 /* ========================================================= get involved page */
 
-/* Direct giving through Paystack. The amounts are suggestions in copy only —
+/* Direct giving through Paystack. The amounts are suggestions in copy only;
    Paystack's own page takes the final figure, so they are not form values. */
 const GIVE_CURRENCIES = [
   {
@@ -609,7 +609,7 @@ function giveSection() {
         ${cards}
       </div>
 
-      <p class="give__secure">Payments are handled by Paystack &mdash; DILP never sees or stores your card details. For a pledge, a recurring gift or a corporate donation, <a href="#donate">send a donation enquiry</a> instead.</p>
+      <p class="give__secure">Payments are handled by Paystack. DILP never sees or stores your card details. For a pledge, a recurring gift or a corporate donation, <a href="#donate">send a donation enquiry</a> instead.</p>
     </div>
   </section>`;
 }
@@ -652,7 +652,7 @@ function getInvolvedPage() {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-${head(base, 'Get involved — DILP | Cedars Productivity Centre', 'Partner with DILP or make a donation to support practical digital training, mentorship and opportunities for young people in Bonny Island.', 'involved-hero.webp')}
+${head(base, 'Get involved | DILP | Cedars Productivity Centre', 'Partner with DILP or make a donation to support practical digital training, mentorship and opportunities for young people in Bonny Island.', 'involved-hero.webp')}
 </head>
 <body>
 

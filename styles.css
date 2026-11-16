@@ -1,5 +1,5 @@
 /* =========================================================================
-   DILP — Digital Innovation & Leadership Programme (Cedars Productivity Centre)
+   DILP: Digital Innovation & Leadership Programme (Cedars Productivity Centre)
    Design tokens mirror the Figma variable set for the DILP landing page.
    ========================================================================= */
 
@@ -52,7 +52,7 @@
   --surface-soft: #f7f9fb;
   --hairline: #e0e3e5;
 
-  /* --- Track pages (Figma: Track Page — Cybersecurity, 2012:9321) --- */
+  /* --- Track pages (Figma: Track Page / Cybersecurity, 2012:9321) --- */
   --surface-tint: #f7f9fc;
   --hairline-2: #e4e8ef;
   --dark: #141b34;
@@ -1131,7 +1131,7 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
   overflow: hidden;
   background: var(--ink);
 }
-/* Design places an 834x470 still at (-14,-67) inside 720x362 — 12% / 62%. */
+/* Design places an 834x470 still at (-14,-67) inside 720x362, which is 12% / 62%. */
 .video-card > img.video-card__still {
   position: absolute;
   inset: 0;
@@ -1144,7 +1144,7 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
   position: absolute;
   left: 50%; top: 50%;
   /* Centred with the individual `translate` property, so the hover must
-     grow it with the individual `scale` — a `transform: translate(…) scale(…)`
+     grow it with the individual `scale`, because a `transform: translate(…) scale(…)`
      would be applied *on top of* the translate above and shift it off centre. */
   translate: -50% -50%;
   width: 60px; height: 60px;
@@ -1835,8 +1835,8 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
 
 /* =========================================================================
    TRACK PAGES
-   Figma: "Track Page — Cybersecurity & Digital Safety" (2012:9321).
-   The curriculum section is an addition — it has no counterpart in the
+   Figma: "Track Page: Cybersecurity & Digital Safety" (2012:9321).
+   The curriculum section is an addition; it has no counterpart in the
    design, so it is built from the same tokens as the sections around it.
    ========================================================================= */
 
@@ -2023,7 +2023,7 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
 }
 .phase p { font-size: 14px; line-height: 1.55; color: var(--text-8); }
 
-/* ---------- Curriculum (added — not in the Figma design) ---------- */
+/* ---------- Curriculum (added, not in the Figma design) ---------- */
 
 .curriculum__head { display: flex; flex-direction: column; gap: 12px; }
 .curriculum__head p {
@@ -2245,7 +2245,7 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
   color: var(--blue-6);
 }
 /* The exported arrow SVG is white-filled for blue buttons, so on this light
-   card the text arrow is used instead — it inherits the link colour. */
+   card the text arrow is used instead; it inherits the link colour. */
 .other-track__arrow { font-size: 15px; transition: translate 0.2s var(--ease); }
 .other-track:hover .other-track__arrow { translate: 4px 0; }
 
@@ -2285,7 +2285,7 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
 .btn--block { width: 100%; }
 
 /* =========================================================================
-   ARTICLES — hub
+   ARTICLES: hub
    ========================================================================= */
 
 .editorial__inner {
@@ -2478,7 +2478,7 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
 .related__all { font-size: 16px; font-weight: 600; color: var(--blue-6); }
 
 /* =========================================================================
-   ARTICLES — single article
+   ARTICLES: single article
    ========================================================================= */
 
 .article-intro__inner { display: flex; flex-direction: column; gap: 32px; padding-block: 34px 44px; }
@@ -2536,7 +2536,7 @@ h1, h2, h3, h4, p, figure, figcaption, blockquote { margin: 0; }
 .prose__section p,
 .prose__closing { font-size: 18px; line-height: 1.48; color: var(--text-8); }
 
-/* A list inside an article — the options he put to the room, the habits. */
+/* A list inside an article: the options he put to the room, the habits. */
 .prose__list { display: flex; flex-direction: column; gap: 10px; padding-left: 4px; list-style: none; }
 .prose__list li {
   position: relative;
