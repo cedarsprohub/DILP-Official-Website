@@ -479,99 +479,59 @@
   }
 
   /* -----------------------------------------------------------------------
-     Donation enquiry: posts the form to the Python service in api/, which
-     emails it to the partnerships address. Nothing depends on the visitor
-     having a mail client set up.
+     Donation enquiry. The site is static, so the form composes the message
+     and hands it to the visitor's mail client, already addressed to the
+     partnerships mailbox. Nothing is posted anywhere.
      -------------------------------------------------------------------- */
   function setUpDonationForm() {
     var form = document.querySelector('[data-donation-form]');
     if (!form) return;
 
     var panel = document.querySelector('[data-donation-confirm]');
-    var button = form.querySelector('[data-donation-submit]');
-    var buttonLabel = button ? button.innerHTML : '';
-    var endpoint = form.dataset.endpoint || '/api/donation-enquiry';
-    var MAILTO = '<a href="mailto:partnerships@cedarsprohub.com">partnerships@cedarsprohub.com</a>';
-
-    function say(html, tone) {
-      if (!panel) return;
-      panel.innerHTML = html;
-      panel.classList.toggle('is-error', tone === 'error');
-      panel.hidden = false;
-      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
-
-    function busy(on) {
-      if (!button) return;
-      button.disabled = on;
-      button.innerHTML = on ? 'Sending…' : buttonLabel;
-    }
+    var ADDRESS = 'partnerships@cedarsprohub.com';
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
 
       var data = new FormData(form);
       var get = function (k) { return (data.get(k) || '').toString().trim(); };
+      var or = function (v) { return v || 'Not given'; };
 
-      // The form is novalidate so the browser cannot interrupt the post;
-      // check the two fields the server insists on.
-      if (!get('name') || !get('email')) {
-        say('Please fill in your name and email so the team can reply.', 'error');
-        return;
+      var lines = [
+        'Name: ' + get('name'),
+        'Email: ' + get('email'),
+        'Organisation: ' + or(get('organisation')),
+        'Contribution type: ' + get('contribution'),
+        'Proposed contribution: ' + or(get('amount')),
+        '',
+        get('message') || '(no additional notes)'
+      ];
+
+      var href =
+        'mailto:' + ADDRESS +
+        '?subject=' + encodeURIComponent('Donation enquiry: DILP') +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+
+      // An anchor click opens the mail client more reliably than assigning
+      // location.href, and leaves the page where it is.
+      var link = document.createElement('a');
+      link.href = href;
+      link.rel = 'noopener';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      if (panel) {
+        panel.innerHTML =
+          'Thank you, ' + (get('name').split(' ')[0] || 'and thank you') + '. ' +
+          'Your enquiry is now open in your email app, addressed to ' +
+          '<a href="mailto:' + ADDRESS + '">' + ADDRESS + '</a>. ' +
+          'Press send there to reach the DILP team. If nothing opened, ' +
+          'email that address directly.';
+        panel.hidden = false;
+        panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
-
-      busy(true);
-
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: get('name'),
-          email: get('email'),
-          organisation: get('organisation'),
-          contribution: get('contribution'),
-          amount: get('amount'),
-          message: get('message'),
-          website: get('website')
-        })
-      })
-        .then(function (response) {
-          if (response.ok) return response.json().catch(function () { return { ok: true }; });
-          if (response.status === 429) {
-            throw { friendly: 'We have had a few enquiries from here already. Please try again a little later, or email ' + MAILTO + '.' };
-          }
-          if (response.status === 422) {
-            throw { friendly: 'Please check your name and email address, then try again.' };
-          }
-          // 404 means the endpoint is not deployed where the page expects it;
-          // 5xx means it is there but could not send. Both are ours to fix, so
-          // show the code to make the difference reportable.
-          console.error('Enquiry failed: HTTP ' + response.status + ' from ' + endpoint);
-          throw {
-            friendly:
-              'Sorry, the enquiry could not be sent just now. Please email ' + MAILTO +
-              ' instead. <span class="donation-confirm__code">(error ' + response.status + ')</span>'
-          };
-        })
-        .then(function () {
-          form.reset();
-          say(
-            'Thank you, ' + (get('name').split(' ')[0] || 'and thank you') + '. ' +
-            'Your enquiry has been sent to the DILP team, and someone will reply to ' +
-            get('email').replace(/</g, '&lt;') + '.'
-          );
-        })
-        .catch(function (error) {
-          if (!(error && error.friendly)) console.error('Enquiry failed before a reply:', error);
-          say(
-            (error && error.friendly) ||
-              ('Sorry, the enquiry could not be sent. Please check your connection, or email ' + MAILTO + ' instead.'),
-            'error'
-          );
-        })
-        .then(function () {
-          busy(false);
-        });
     });
   }
 
