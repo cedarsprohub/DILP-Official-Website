@@ -151,7 +151,7 @@ export default function Header() {
           </div>
 
           <Link href="/articles" className={NAV_LINK} aria-current={current('/articles')}>
-            DILP Articles
+            Articles
           </Link>
           <Link href="/get-involved" className={NAV_LINK} aria-current={current('/get-involved')}>
             Get Involved
@@ -247,7 +247,7 @@ export default function Header() {
                 className="block w-full border-b border-text-1 py-3.5 text-left text-base font-semibold"
                 onClick={() => setMenuOpen(false)}
               >
-                DILP Articles
+                Articles
               </Link>
             </li>
             <li>

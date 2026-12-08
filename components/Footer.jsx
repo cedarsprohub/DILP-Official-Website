@@ -43,11 +43,9 @@ export default function Footer() {
 
           <nav className="flex flex-col gap-3.5 w760:w-[calc(50%-14px)]" aria-label="Leadership">
             <span className={LABEL}>LEADERSHIP</span>
-            <Link href="/articles" className={COL_LINK}>DILP Articles</Link>
-            {/* These two pages do not exist yet, so the links stay inert
-                rather than pointing at a 404. */}
-            <a href="#" className={COL_LINK}>Privacy Policy</a>
-            <a href="#" className={COL_LINK}>Terms of Use</a>
+            <Link href="/articles" className={COL_LINK}>Articles</Link>
+            <Link href="/privacy" className={COL_LINK}>Privacy Policy</Link>
+            <Link href="/terms" className={COL_LINK}>Terms of Use</Link>
           </nav>
 
           <div className="flex w-[300px] flex-col gap-4 w760:w-full">

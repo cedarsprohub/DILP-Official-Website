@@ -4,7 +4,7 @@ import ArticleCard from '@/components/articles/ArticleCard';
 import Contents from '@/components/articles/Contents';
 import ShareLink from '@/components/articles/ShareLink';
 import { articles, fullArticles } from '@/lib/articles';
-import { pad } from '@/lib/site';
+import { pad, ORG_NAME } from '@/lib/site';
 
 export function generateStaticParams() {
   return Object.keys(fullArticles).map((slug) => ({ slug }));
@@ -15,7 +15,11 @@ export async function generateMetadata({ params }) {
   const article = fullArticles[slug];
   if (!article) return {};
 
-  const title = `${article.title.join(' ')} | DILP Articles`;
+  /* The old suffix was "| DILP Articles", which at least named the
+     programme. A bare "| Articles" would leave this the one page on the site
+     whose tab says nothing about whose site it is, so the centre comes
+     along, as it does in the hub's own title. */
+  const title = `${article.title.join(' ')} | Articles | ${ORG_NAME}`;
   return {
     title,
     description: article.standfirst,
@@ -116,7 +120,7 @@ export default async function ArticlePage({ params }) {
             </Link>
             <span aria-hidden="true">/</span>
             <Link href="/articles" className="transition-colors duration-[180ms] ease-(--ease-brand) hover:text-blue-6">
-              DILP Articles
+              Articles
             </Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page" className="text-dark">

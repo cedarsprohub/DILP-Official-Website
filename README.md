@@ -16,12 +16,14 @@ app/
   tracks/[slug]/       one page per track, from lib/tracks.js
   articles/            the hub, and [slug]/ for each written article
   get-involved/        partnerships, Give now, the donation enquiry
-components/            shared parts, then home/, track/, articles/, involved/
+  privacy/, terms/     the two policies, from lib/legal/
+components/            shared parts, then home/, track/, articles/, involved/, legal/
 lib/
   site.js              settings every page agrees on
   tracks.js            all track content
   articles.js          article cards and the full articles
   home-cards.js        the landing page's card copy
+  legal/               the privacy policy and terms of use
 public/assets/img/     photos, exported from Figma and converted to WebP
 public/assets/svg/     icons, dots, separators and card illustrations
 content/curriculum.md  curriculum copy in Markdown, for review
@@ -223,7 +225,7 @@ player always fits on screen.
 
 ## Still to fill in
 
-- **Links.** Swap in the real application form and the privacy/terms URLs.
+- **Links.** Swap in the real application form URL.
 - **The USD Paystack link**, in `lib/site.js`.
 - **Track quiz.** "Take the 2-minute quiz" jumps to the tracks section; point
   it at the quiz when it exists.

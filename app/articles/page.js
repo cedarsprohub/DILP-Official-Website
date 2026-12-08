@@ -9,10 +9,10 @@ const feature = articles.find((a) => a.featured);
 const featureArt = feature ? fullArticles[feature.slug] : null;
 
 export const metadata = {
-  title: `DILP Articles | ${ORG_NAME}`,
+  title: `Articles | ${ORG_NAME}`,
   description: 'Write-ups from the sessions, visits and ideas behind the DILP programme.',
   openGraph: {
-    title: `DILP Articles | ${ORG_NAME}`,
+    title: `Articles | ${ORG_NAME}`,
     description: 'Write-ups from the sessions, visits and ideas behind the DILP programme.',
     images: [`/assets/img/${(featureArt && featureArt.image) || 'article-ambrose-hero.webp'}`],
   },
@@ -32,13 +32,13 @@ export default function ArticlesHub() {
             </Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page" className="text-dark">
-              DILP Articles
+              Articles
             </span>
           </nav>
 
           <div className="flex items-end gap-20 w1120:flex-col w1120:items-start w1120:gap-7">
             <div className="flex min-w-0 flex-auto flex-col gap-3.5 w1120:flex-[0_0_auto]">
-              <span className="text-sm font-semibold text-blue-6">DILP ARTICLES</span>
+              <span className="text-sm font-semibold text-blue-6">ARTICLES</span>
               <h1 className="font-display text-[66px] leading-[1.08] font-extrabold text-ink w980:text-[48px] w760:text-[34px]">
                 Stories from
                 <br />

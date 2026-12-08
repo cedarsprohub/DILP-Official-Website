@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { heading2Class, Accent } from '@/components/Heading2';
 import Button, { ArrowIcon } from '@/components/Button';
-import Tag, { MetaPill } from '@/components/Tag';
+import { MetaPill } from '@/components/Tag';
 import { homeCards } from '@/lib/home-cards';
 import { WEEKS } from '@/lib/tracks';
 
@@ -38,8 +38,6 @@ export default function Tracks() {
               </div>
 
               <div className="flex flex-1 flex-col gap-4 px-6 py-5">
-                <Tag variant={card.tagClass}>{card.tag}</Tag>
-
                 <h3 className="font-alt text-xl leading-[1.25] font-semibold text-ink w760:text-[21px]">
                   {/* The heading link stretches over the whole card, so
                       clicking anywhere opens the track. */}
