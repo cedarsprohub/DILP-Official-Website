@@ -33,6 +33,19 @@ const VARIANTS = {
     head: 'px-6 py-5 font-alt text-base leading-[1.4] font-semibold text-ink',
     body: 'px-6 pb-5 text-sm leading-[1.5] font-medium text-text-8',
   },
+  /* The same cards, dressed for "Get involved": the question switches to
+     Nunito Sans at 700 and the answer is a size larger and a shade lighter,
+     which is all .support-faq ever overrode. */
+  support: {
+    list: 'flex w-full flex-col gap-3',
+    item:
+      'overflow-hidden rounded-2xl border border-blue-1 transition-[background-color,border-color] ' +
+      'duration-[250ms] ease-(--ease-brand) hover:border-blue-2',
+    open: 'bg-surface-soft',
+    closed: 'bg-white',
+    head: 'px-6 py-5 font-body text-base leading-[1.4] font-bold text-ink',
+    body: 'px-6 pb-5 text-base leading-[1.5] font-medium text-text-7',
+  },
 };
 
 export default function Accordion({

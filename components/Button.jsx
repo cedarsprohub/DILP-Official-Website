@@ -59,6 +59,8 @@ const SIZES = {
   track: 'px-[30px] py-4 text-[15px] w760:px-6 w760:py-3.5 w760:text-[14px]',
   /* The "In focus" card on the articles hub. */
   feature: 'px-4 py-3 text-[14px]',
+  /* The partnership and donation calls to action on Get involved. */
+  enquiry: 'px-6 py-4 text-[14px]',
 };
 
 /* Family and weight are settled here rather than by stacking utilities,
@@ -69,7 +71,7 @@ const SIZES = {
    and lg, pill-12 and the white fill each carry their own weight. */
 function fontFor(size, variant) {
   const family = size === 'pill-12' || variant === 'white' ? 'font-alt' : 'font-body';
-  if (size === 'lg' || size === 'track') return `${family} font-bold`;
+  if (size === 'lg' || size === 'track' || size === 'enquiry') return `${family} font-bold`;
   if (size === 'pill-12' || variant === 'white') return `${family} font-medium`;
   return `${family} font-semibold`;
 }

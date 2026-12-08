@@ -3,6 +3,7 @@ import './globals.css';
 import Ticker from '@/components/Ticker';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AnchorScroll from '@/components/AnchorScroll';
 import { SITE_URL } from '@/lib/site';
 
 /* The three families the design uses, self-hosted by next/font so there is
@@ -67,6 +68,7 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
 
+        <AnchorScroll />
         <Ticker />
         <Header />
         <main id="main">{children}</main>
