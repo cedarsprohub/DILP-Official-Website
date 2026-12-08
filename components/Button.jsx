@@ -38,6 +38,12 @@ const VARIANTS = {
     className: 'border border-blue-5 text-white hover:border-white',
     hover: 'rgba(255, 255, 255, 0.14)',
   },
+  /* The quieter of the two track-hero buttons. */
+  paper: {
+    className:
+      'border border-hairline-2 bg-white text-dark hover:border-blue-2 hover:shadow-[var(--shadow-md)]',
+    hover: '#fff',
+  },
 };
 
 const SIZES = {
@@ -49,6 +55,8 @@ const SIZES = {
   cta: 'px-[26px] py-4 text-[13px]',
   lg: 'px-7 py-4 text-[14px] w760:px-[22px] w760:py-3.5',
   'pill-12': 'px-5 py-3 text-[12px]',
+  /* The pair under a track hero. */
+  track: 'px-[30px] py-4 text-[15px] w760:px-6 w760:py-3.5 w760:text-[14px]',
 };
 
 /* Family and weight are settled here rather than by stacking utilities,
@@ -59,7 +67,7 @@ const SIZES = {
    and lg, pill-12 and the white fill each carry their own weight. */
 function fontFor(size, variant) {
   const family = size === 'pill-12' || variant === 'white' ? 'font-alt' : 'font-body';
-  if (size === 'lg') return `${family} font-bold`;
+  if (size === 'lg' || size === 'track') return `${family} font-bold`;
   if (size === 'pill-12' || variant === 'white') return `${family} font-medium`;
   return `${family} font-semibold`;
 }

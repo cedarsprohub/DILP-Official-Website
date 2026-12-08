@@ -11,7 +11,7 @@ import Voices from '@/components/home/Voices';
 import Partner from '@/components/home/Partner';
 import Faq from '@/components/home/Faq';
 import Gallery from '@/components/home/Gallery';
-import FinalCta from '@/components/home/FinalCta';
+import FinalCta from '@/components/FinalCta';
 
 export default function Home() {
   return (

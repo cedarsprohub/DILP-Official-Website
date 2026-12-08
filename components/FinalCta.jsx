@@ -4,9 +4,11 @@ import { APPLICATIONS_OPEN, PARTNERSHIPS_EMAIL } from '@/lib/site';
 
 const AVATARS = [1, 2, 3, 4];
 
-export default function FinalCta() {
+/* The band closes every page. The home page says "you", the pages aimed
+   at partners and readers say "someone". */
+export default function FinalCta({ id, subject = 'you' }) {
   return (
-    <section className="bg-blue-6">
+    <section className="bg-blue-6" id={id}>
       <div className="shell flex flex-col items-center gap-[26px] pt-20 pb-[88px] text-center w760:pt-14 w760:pb-16">
         <Reveal
           as="span"
@@ -20,7 +22,7 @@ export default function FinalCta() {
           className="flex flex-col font-display text-[52px] leading-[62px] font-extrabold tracking-[-1.6px] text-white w1700up:text-[58px] w1700up:leading-[70px] w980:text-[38px] w980:leading-[46px] w980:tracking-[-1px] w760:text-[30px] w760:leading-[38px]"
         >
           <span className="text-yellow-6">Twelve weeks from now,</span>
-          <span>you could have shipped something.</span>
+          <span>{subject} could have shipped something.</span>
         </Reveal>
 
         <Reveal as="p" className="w-[600px] max-w-full text-base leading-[27px] font-medium text-blue-pale">
