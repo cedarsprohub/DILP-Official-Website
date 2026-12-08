@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   const track = tracks.find((t) => t.slug === slug);
   if (!track) return {};
 
-  const title = `${track.name} | DILP | ${SITE_NAME}`;
+  const title = `${track.name} | ${SITE_NAME}`;
   return {
     title,
     description: track.description,

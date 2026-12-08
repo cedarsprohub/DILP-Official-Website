@@ -57,6 +57,8 @@ const SIZES = {
   'pill-12': 'px-5 py-3 text-[12px]',
   /* The pair under a track hero. */
   track: 'px-[30px] py-4 text-[15px] w760:px-6 w760:py-3.5 w760:text-[14px]',
+  /* The "In focus" card on the articles hub. */
+  feature: 'px-4 py-3 text-[14px]',
 };
 
 /* Family and weight are settled here rather than by stacking utilities,
