@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   DILP: Digital Innovation & Leadership Programme
+   Cedars Productivity Centre
+
+   The design tokens below mirror the Figma variable set. They are declared
+   in @theme, so each one also becomes a Tailwind utility: --color-blue-6
+   gives bg-blue-6, text-blue-6, border-blue-6, and so on.
+   ========================================================================= */
+
+/* =========================================================================
+   The design's four breakpoints, as named variants.
+
+   Tailwind's own max-[1360px]: compiles to (width < 1360px), which is one
+   pixel narrower than the (max-width: 1360px) the design is drawn to. These
+   match the design exactly, and say what each one is for.
+   ========================================================================= */
+
+/* gutters narrow, headline shrinks */
+@custom-variant w1360 (@media (max-width: 1360px));
+
+/* two-column blocks stack */
+@custom-variant w1120 (@media (max-width: 1120px));
+
+/* desktop nav becomes the burger */
+@custom-variant w980 (@media (max-width: 980px));
+
+/* single column, tighter type */
+@custom-variant w760 (@media (max-width: 760px));
+
+/* the desktop nav's own range */
+@custom-variant w981up (@media (min-width: 981px));
+
+/* wider than the design frame: the display type grows */
+@custom-variant w1700up (@media (min-width: 1700px));
+
+@theme {
+  /* --- Figma: DILP/Blue --- */
+  --color-blue-1: #e6ecf6;
+  --color-blue-2: #c2d1e8;
+  --color-blue-5: #2e62b2;
+  --color-blue-6: #0040a1;
+  --color-blue-7: #003689;
+  --color-blue-9: #00245c;
+  --color-blue-10: #001d48;
+  --color-blue-cta: #002e75;
+  --color-blue-pale: #dcebff;
+  --color-blue-ink: #0a2f63;
+
+  /* --- Figma: DILP/Yellow --- */
+  --color-yellow-1: #ffdf9e;
+  --color-yellow-2: #fff2d7;
+  --color-yellow-6: #ffc85a;
+  --color-yellow-8: #b58e40;
+  --color-yellow-9: #917233;
+  --color-yellow-ink: #5c4300;
+  --color-yellow-ink-strong: #261a00;
+
+  /* --- Figma: Primary/green --- */
+  --color-green-1: #eafbec;
+  --color-green-6: #2cd744;
+  --color-green-8: #1f9930;
+  --color-green-11: #104718;
+  --color-mint-1: #cff3e4;
+  --color-mint-ink: #12352a;
+
+  /* --- Accent surfaces --- */
+  --color-peach-1: #ffe4d4;
+  --color-peach-ink: #7a3410;
+  --color-peach-ink-strong: #8a3b12;
+  --color-lilac-1: #edeafb;
+  --color-lilac-ink: #352a75;
+
+  /* --- Figma: Text/neutral ramp --- */
+  --color-text-1: #f0f1f3;
+  --color-text-2: #dadde2;
+  --color-text-3: #bdc2cb;
+  --color-text-6: #667085;
+  --color-text-7: #575f71;
+  --color-text-8: #48505e;
+  --color-ink: #191c1e;
+  --color-ink-soft: #424654;
+  --color-surface-soft: #f7f9fb;
+  --color-hairline: #e0e3e5;
+
+  /* --- Track pages (Figma: Track Page / Cybersecurity, 2012:9321) --- */
+  --color-surface-tint: #f7f9fc;
+  --color-hairline-2: #e4e8ef;
+  --color-dark: #141b34;
+
+  /* --- Dark surfaces (ticker / footer) --- */
+  --color-dark-chip: #262b2e;
+  --color-dark-rule: #2e3336;
+  --color-dark-text: #e0e3e5;
+  --color-dark-muted: #9aa0a6;
+  --color-dark-muted-2: #c3c6d6;
+
+  /* --- Type. The three families are loaded by next/font in app/layout.js,
+         which fills in the --font-*-src variables these point at. --- */
+  --font-display: var(--font-plus-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-nunito), "Segoe UI", system-ui, sans-serif;
+  --font-alt: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
+
+  /* Tailwind pairs a line-height with every font size. The design inherits
+     1.4 from the body instead and sets a line-height only where it means
+     one, so the pairs are unset and every leading-* is deliberate. */
+  --text-xs--line-height: initial;
+  --text-sm--line-height: initial;
+  --text-base--line-height: initial;
+  --text-lg--line-height: initial;
+  --text-xl--line-height: initial;
+  --text-2xl--line-height: initial;
+  --text-3xl--line-height: initial;
+  --text-4xl--line-height: initial;
+  --text-5xl--line-height: initial;
+  --text-6xl--line-height: initial;
+  --text-7xl--line-height: initial;
+  --text-8xl--line-height: initial;
+  --text-9xl--line-height: initial;
+
+  /* --- Layout --- */
+  --radius-pill: 999px;
+
+  --ease-brand: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-sm: 0 1px 2px rgba(25, 28, 30, 0.05);
+  --shadow-md: 0 12px 28px -12px rgba(25, 28, 30, 0.22);
+  --shadow-lg: 0 24px 48px -20px rgba(25, 28, 30, 0.3);
+
+  /* The page gutter. It narrows at the two stacking breakpoints; the value
+     lives here so .shell and anything aligning to it stay in step. */
+  --spacing-gutter: 60px;
+}
+
+/* The gutter is responsive, which @theme cannot express on its own. Wider
+   than the design frame it grows so the content is not pinned to the glass. */
+:root {
+  --gutter: 60px;
+}
+@media (min-width: 2100px) { :root { --gutter: 104px; } }
+@media (min-width: 1700px) and (max-width: 2099.98px) { :root { --gutter: 76px; } }
+@media (max-width: 1360px) { :root { --gutter: 40px; } }
+@media (max-width: 760px) { :root { --gutter: 20px; } }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h1, h2, h3, h4, p, figure, figcaption, blockquote {
+    margin: 0;
+  }
+
+  /* A card sets display:flex, which outranks the hidden attribute. */
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-blue-5);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------------
+     The page shell. Full-bleed: content fills the viewport at every width
+     rather than being capped, which is how the Figma frames are drawn.
+     --------------------------------------------------------------------- */
+  .shell {
+    width: 100%;
+    padding-inline: var(--gutter);
+  }
+
+
+  /* ---------------------------------------------------------------------
+     Marquee. An infinite linear scroll whose duration is set per instance,
+     which no utility class can express. The track is rendered twice, so
+     translating the pair by -100% lands exactly on the start of the copy.
+     --------------------------------------------------------------------- */
+  .marquee {
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee__track {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    animation: marquee-scroll var(--marquee-duration, 42s) linear infinite;
+  }
+
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .marquee--reverse .marquee__track {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+
+/* The live dot on the opportunity card, while applications are open. */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.78); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none !important;
+  }
+}
+
+/* =========================================================================
+   Scroll reveal. Elements start lowered and transparent, and a client-side
+   observer adds .is-visible as each one enters the viewport.
+
+   The <noscript> rule in app/layout.js forces everything visible when
+   JavaScript does not run, so the page is never blank for a reader without
+   it. The old static site had no such fallback.
+   ========================================================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s var(--ease-brand), transform 0.6s var(--ease-brand);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================================
+   "What you leave with": the six illustrations.
+
+   Keyframes, stroke-dashoffset, container queries and per-card custom
+   properties. None of this is expressible as utility classes, so it stays
+   as CSS, scoped to the .dc-* names the drawings carry.
+   ========================================================================= */
+
+/* The frame's box is Tailwind on the element; only the container query it
+   anchors has to be declared here. */
+.develop-card__art {
+  container-type: inline-size;
+}
+
+/* Each card carries its own illustration, drawn in that card's accent. The
+   artwork is inline SVG rather than an <img> so the hover motion can reach
+   the parts inside it. Drawings stop short of x=250 in the 264-wide viewBox,
+   which is where the card's number sits. */
+.dc-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--dc-accent);
+}
+
+/* Shared furniture: the soft disc behind the drawing and the trailing dot. */
+.dc-halo { opacity: 0.16; }
+
+/* The drawing sits inside the halo rather than filling the frame. Each card
+   sets its own factor, so every illustration reads at the same optical size
+   however tall or wide it happens to be drawn. */
+.dc-in {
+  transform-box: view-box;
+  transform-origin: 70px 66px;
+  scale: var(--dc-scale, 0.8);
+}
+
+/* Anything drawn as a line shares one stroke treatment. */
+.dc-lens-ring, .dc-lens-handle, .dc-hand,
+.dc-trend, .dc-trend-head, .dc-clock-rim {
+  fill: none;
+  stroke: var(--dc-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 01 Digital Capability: the code retypes itself ---------- */
+.dc-screen { opacity: 0.26; }
+.dc-screen-bar { opacity: 0.4; }
+.dc-screen-dot { opacity: 0.75; }
+.dc-stand, .dc-base { opacity: 0.55; }
+.dc-line { transform-box: fill-box; transform-origin: left center; }
+@keyframes dc-type { from { scale: 0 1; } to { scale: 1 1; } }
+.develop-card:hover .dc-line { animation: dc-type 0.42s var(--ease-brand) both; }
+.develop-card:hover .dc-line--2 { animation-delay: 0.1s; }
+.develop-card:hover .dc-line--3 { animation-delay: 0.2s; }
+
+/* ---------- 02 Innovation: the lens travels to the real problem ---------- */
+.dc-seed { opacity: 0.4; }
+.dc-seed--key {
+  opacity: 0.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 0.4s var(--ease-brand) 0.28s, opacity 0.4s var(--ease-brand) 0.28s;
+}
+.develop-card:hover .dc-seed--key { opacity: 1; scale: 1.3; }
+.dc-lens {
+  translate: -17px 11px;
+  transition: translate 0.52s var(--ease-brand);
+}
+.develop-card:hover .dc-lens { translate: 0 0; }
+
+/* ---------- 03 Leadership: one steps up, the others turn in ---------- */
+.dc-person { opacity: 0.55; transform-box: fill-box; transform-origin: center bottom; transition: translate 0.45s var(--ease-brand), rotate 0.45s var(--ease-brand); }
+.dc-person--c { opacity: 0.9; }
+.develop-card:hover .dc-person--c { translate: 0 -9px; }
+.develop-card:hover .dc-person--l { rotate: 7deg; }
+.develop-card:hover .dc-person--r { rotate: -7deg; }
+.dc-arrow { opacity: 0; translate: 0 9px; transition: opacity 0.4s var(--ease-brand) 0.12s, translate 0.4s var(--ease-brand) 0.12s; }
+.develop-card:hover .dc-arrow { opacity: 0.85; translate: 0 0; }
+
+/* ---------- 04 Professional Readiness: clock runs, checklist ticks ---------- */
+.dc-clock-face { opacity: 0.22; }
+.dc-clock-rim { opacity: 0.45; stroke-width: 2.5; }
+.dc-pivot { opacity: 0.9; }
+.dc-hand { transform-box: view-box; transform-origin: 70px 66px; }
+@keyframes dc-sweep { to { rotate: 360deg; } }
+.develop-card:hover .dc-hand--m { animation: dc-sweep 1.6s linear infinite; }
+.develop-card:hover .dc-hand--h { animation: dc-sweep 9.6s linear infinite; }
+
+/* ---------- 05 Entrepreneurship: the line climbs, the bars follow ---------- */
+.dc-bar { opacity: 0.45; transform-box: fill-box; transform-origin: center bottom; transition: scale 0.45s var(--ease-brand); }
+.develop-card:hover .dc-bar--1 { scale: 1 1.14; }
+.develop-card:hover .dc-bar--2 { scale: 1 1.2; transition-delay: 0.07s; }
+.develop-card:hover .dc-bar--3 { scale: 1 1.26; transition-delay: 0.14s; }
+@keyframes dc-pop { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
+.develop-card:hover .dc-trend-head { animation: dc-pop 0.62s var(--ease-brand) both; }
+
+/* ---------- 06 Practical Application: loose parts snap together ---------- */
+.dc-block { opacity: 0.5; transition: translate 0.45s var(--ease-brand), opacity 0.45s var(--ease-brand); }
+.dc-block--1 { translate: -7px 7px; }
+.dc-block--2 { translate: 7px 7px; }
+.dc-block--3 { translate: 0 -9px; }
+.develop-card:hover .dc-block { translate: 0 0; opacity: 0.85; }
+.develop-card:hover .dc-block--2 { transition-delay: 0.06s; }
+.develop-card:hover .dc-block--3 { transition-delay: 0.12s; }
+
+/* Strokes that redraw themselves on hover. They stay drawn at rest, so a
+   card that nobody is pointing at still reads as finished. */
+.dc-trend { --dc-len: 76; stroke-dasharray: var(--dc-len); stroke-dashoffset: 0; }
+@keyframes dc-draw { from { stroke-dashoffset: var(--dc-len); } to { stroke-dashoffset: 0; } }
+.develop-card:hover .dc-trend { animation: dc-draw 0.6s var(--ease-brand) both; }
+.develop-card__num {
+  position: absolute;
+  left: 272px; top: 68px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The number sits at a fixed 272px in the design. Once the illustration is
+   narrower than that leaves room for, anchor it to the right edge instead. */
+@container (max-width: 348px) {
+  .develop-card__num { left: auto; right: 18px; }
+}
+
+.dc--1 { background: var(--color-blue-pale); color: var(--color-blue-ink); }
+.dc--1 { --dc-scale: 0.73; --dc-accent: #0040a1; }
+.dc--1 .develop-card__num { color: rgba(0, 64, 161, 0.35); }
+.dc--2 { background: var(--color-mint-1); color: var(--color-mint-ink); }
+.dc--2 { --dc-scale: 0.75; --dc-accent: #1b8a63; }
+.dc--2 .develop-card__num { color: rgba(27, 138, 99, 0.35); }
+.dc--3 { background: var(--color-peach-1); color: var(--color-peach-ink); }
+.dc--3 { --dc-scale: 0.6; --dc-accent: #d2601a; }
+.dc--3 .develop-card__num { color: rgba(210, 96, 26, 0.35); }
+.dc--4 { background: var(--color-yellow-1); color: var(--color-yellow-ink); }
+.dc--4 { --dc-scale: 1; --dc-accent: #b58e40; }
+.dc--4 .develop-card__num { color: rgba(181, 142, 64, 0.35); }
+.dc--5 { background: var(--color-lilac-1); color: var(--color-lilac-ink); }
+.dc--5 { --dc-scale: 0.77; --dc-accent: #6b5bc4; }
+.dc--5 .develop-card__num { color: rgba(107, 91, 196, 0.35); }
+.dc--6 { background: var(--color-blue-1); color: var(--color-blue-ink); }
+.dc--6 { --dc-scale: 0.61; --dc-accent: #2e62b2; }
+.dc--6 .develop-card__num { color: rgba(46, 98, 178, 0.35); }
