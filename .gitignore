@@ -7,4 +7,3 @@ Thumbs.db
 out/
 next-env.d.ts
 .vercel
-public/legacy/

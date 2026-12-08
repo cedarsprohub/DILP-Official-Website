@@ -1,91 +1,119 @@
-# DILP: Cedars Productivity Centre
+# DILP: Digital Innovation & Leadership Programme
 
-Static build of the DILP landing page from Figma
-(`Cedars Site 2.0`, node `2029:9915`, page "DILP LANDING / Redesign").
+The site for the DILP programme at Cedars Productivity Centre, built from
+Figma (`Cedars Site 2.0`, node `2029:9915`, page "DILP LANDING / Redesign",
+plus node `2012:9321` for the track screen).
+
+Next.js App Router, plain JavaScript, Tailwind CSS v4. Every route is
+prerendered as static HTML at build time; there is no server, no database
+and no API route.
 
 ```
-index.html         the landing page, 17 sections in the Figma order
-tracks/*.html      one page per track (7), generated
-articles/          DILP Wednesdays leadership hub + the written article
-get-involved.html  partnerships and donations
-styles.css         design tokens (from the Figma variable set) + all layout
-script.js          marquees, nav, accordions, carousel, lightbox, reveal,
-                   counters, article filtering, donation enquiry
-assets/img/        photos, exported from Figma and converted to WebP
-assets/svg/        icons, dots, separators and card illustrations
-content/           curriculum copy in Markdown, for review
-tools/             page generator (optional, the site serves as static files)
+app/
+  layout.js            ticker, header, footer, fonts, metadata
+  globals.css          design tokens, breakpoints, the few rules no utility covers
+  page.js              the landing page, 15 sections in the Figma order
+  tracks/[slug]/       one page per track, from lib/tracks.js
+  articles/            the hub, and [slug]/ for each written article
+  get-involved/        partnerships, Give now, the donation enquiry
+components/            shared parts, then home/, track/, articles/, involved/
+lib/
+  site.js              settings every page agrees on
+  tracks.js            all track content
+  articles.js          article cards and the full articles
+  home-cards.js        the landing page's card copy
+public/assets/img/     photos, exported from Figma and converted to WebP
+public/assets/svg/     icons, dots, separators and card illustrations
+content/curriculum.md  curriculum copy in Markdown, for review
 ```
-
-## Applications are closed
-
-`APPLICATIONS_OPEN` in `tools/chrome.mjs` is `false`. That drives the ticker
-and the header action on every generated page. The landing page states it in
-its own markup: the ticker, the hero buttons, the Cohort 2 card and the closing
-band. Flip the constant and update those five spots when a cohort reopens.
-
-Nothing on the site invites an application now. Buttons that used to say
-"Apply" point at the track pages or at Get Involved instead.
-
-## Pages and the shared chrome
-
-`tools/chrome.mjs` holds the ticker, header and footer used by every generated
-page, so the navigation cannot drift between them. **`index.html` is not
-generated**. It has the same chrome pasted in, so if you change `chrome.mjs`,
-re-paste into `index.html` or regenerate it by hand.
 
 ```bash
-node tools/build-site.mjs
+npm install
+npm run dev     # http://localhost:4323
+npm run build   # prerenders every route
+npm start
 ```
 
-### Leadership articles
+The parent folder has a `.claude/launch.json` entry named `dilp`, so Claude
+Code can start the same server on its own.
 
-`articles/index.html` is the hub; `articles/lead-before-you-have-a-title.html`
-is the one article written out in full, both from the Figma designs. Topic
-chips and the search box filter the grid client-side.
+## Settings that live in one place
 
-The design shows six article cards, but only one article exists. The other five
-render as designed and are **not links**: they read "Coming soon" with a
-desaturated photo, so the hub has no dead ends. Add a page, set
-`published: true` on that entry in `tools/articles.data.mjs`, and the card
-becomes a link.
+`lib/site.js`:
 
-### Get involved
+- **`APPLICATIONS_OPEN`** is `false`. It drives the ticker, the header action
+  and every status chip. Flip it when a cohort reopens.
+- **`PAYSTACK`** holds the payment-page URL per currency. `ngn` is live; `usd`
+  is empty, which renders as a disabled "USD link coming soon" button rather
+  than a dead link, so the page is safe to ship before the link exists. Paste
+  the URL in to turn it on.
+- **`PARTNERSHIPS_EMAIL`** and **`CONTACT_EMAIL`** are the two addresses the
+  site writes to.
+- **`TRACK_COUNT`** is derived from `lib/tracks.js`, so the ticker, the
+  Programmes dropdown and the footer cannot drift when a track is added.
 
-Both enquiry routes go to **partnerships@cedarsprohub.com**: the "Start a
-partnership enquiry" buttons are direct `mailto:` links, and the donation form
-composes an email from the fields rather than posting anywhere. There is no
-backend and no payment handling, which matches what the page says.
+**`WEEKS`** is in `lib/tracks.js` and flows into each track page's ticker,
+hero meta, "How the 12 weeks run" heading, module week ranges and cross-links.
 
-No build step and no dependencies. Open `index.html`, or serve the folder:
+## Pages
 
-```bash
-npx http-server . -p 4322 -c-1
-```
+**The landing page** is 15 sections: hero, promo cluster, track marquee,
+tracks, what you leave with, why DILP, impact, the journey, opportunity,
+voices, partner, FAQ, gallery and the closing band.
 
-The parent folder also has a `.claude/launch.json` entry named `dilp`, so
-Claude Code can start the same server on port 4322 on its own.
+**Eight track pages**, all 12 weeks, all onsite in Bonny Island. Section
+order: hero → *What you will learn* → *How the 12 weeks run* → curriculum →
+capstone → *Who this is for* → tools → *The other seven tracks* → closing
+band. Add a track to `lib/tracks.js` and its page, its slot in the dropdown
+and its cross-links all appear.
+
+**The articles hub** carries an "In focus" card and a filtered grid; the topic
+chips and the search box filter client-side on topic, read time, title and
+summary together. Three articles are written out in full. A card with
+`published: false` renders desaturated and reads "Coming soon" rather than
+linking nowhere.
+
+**Get involved** has two routes that both reach
+**partnerships@cedarsprohub.com**: the partnership buttons are direct
+`mailto:` links, and the donation form composes an email from its fields.
+Separately, **Give now** takes card payments through Paystack in Naira or
+Dollars. Picking a suggested amount only rewrites the Paystack link; the
+payment page takes the final figure. No card detail ever reaches this site.
+
+## Addresses
+
+The site used to be flat HTML files, so some `.html` addresses are linked and
+indexed. Each one redirects permanently to its clean equivalent, in
+`next.config.mjs`. Nothing shared before the rebuild lands on a 404.
 
 ## Interactions
 
 | Element | Behaviour |
 | --- | --- |
 | Black announcement bar | Infinite left-scrolling marquee; pauses on hover/focus |
-| Yellow track bar | Same marquee, reversed direction, faster |
+| Yellow track bar | Same marquee, reversed and faster |
+| Yellow contribute ribbon | Same marquee, on Get involved |
 | Header | Sticky, gains a shadow once you scroll |
-| "Programmes" | Dropdown listing the seven tracks; click, hover, Esc and outside-click all close it |
+| "Programmes" | Dropdown listing the eight tracks; click, hover, Esc and outside-click all close it |
 | Hamburger (≤980px) | Full mobile menu, animates to an X |
-| "Why choose DILP?" | Accordion, one panel open at a time, height animates |
-| FAQ | Second, independent accordion with the same behaviour |
+| "Why choose DILP?", both FAQs, the curriculum | Accordions, one panel open at a time, animating on `grid-template-rows` so they open to whatever the copy needs |
 | "In their own words" | Carousel: 2 cards on desktop, 1 on mobile; arrows, dots, keyboard arrows, touch swipe; arrows disable at the ends |
 | Cohort One stats | Count up from zero when scrolled into view |
-| Play button | Opens the Vimeo lightbox and autoplays (Esc / backdrop / × to close, body scroll locked, iframe torn down so playback stops) |
-| Buttons | Every filled button lightens its own fill on hover using `color-mix(in srgb, <fill> 82%, #fff)`, set once via `--btn-hover`, with a hex fallback for older engines. The two white buttons (outline, quiz) can't get lighter, so they lift and pick up a shadow instead |
+| Play button | Vimeo lightbox, autoplays (Esc / backdrop / × to close, body scroll locked, iframe torn down so playback stops) |
+| Article contents | Highlights whichever section is on screen |
+| Share links | Carry the headline from the server, gain the page's address on mount |
+| Give now amounts | Rewrite the Paystack link, in kobo |
+| Donation form | Composes a mailto, then confirms where it went |
+| Buttons | Every filled button lightens its own fill on hover using `color-mix`, set once via `--btn-hover`. The white buttons can't get lighter, so they lift and pick up a shadow |
 | Cards, tiles | Hover lifts, image zooms, arrow nudges, illustration shapes shift |
 | Sections | Fade-and-rise on scroll, staggered across siblings in a row |
 | Anchors | Smooth scroll that clears the sticky header |
 
 All motion is disabled under `prefers-reduced-motion: reduce`.
+
+Scroll reveal hides most of each page until an observer lifts it, so a
+`<noscript>` block in `app/layout.js` forces it all visible for a reader with
+scripts blocked.
 
 ## Responsive
 
@@ -94,201 +122,115 @@ fills the viewport at every size and only the gutters hold it off the edge
 (60px, rising to 76px above 1700px and 104px above 2100px, dropping to 40px
 below 1360px and 20px below 760px).
 
-Every two-column block is `flex: <design width> 1 <design width>px`, so the
-columns are pixel-exact at the 1440px design width and then share any extra
-space in the design's own ratio. Photo crops that were absolutely positioned at
-fixed offsets in Figma became `object-position` percentages computed from those
-offsets (e.g. the video still's 834x470 at (-14,-67) inside 720x362 is
-`12% 62%`), so they hold their framing at any width. Blocks that would grow
-unreasonably tall on a 2560px display are capped: hero media 720px, video card
-560px, wide gallery tile 620px.
-
-Checked for horizontal overflow at 320, 360, 375, 414, 600, 768, 820, 900,
-1024, 1085, 1200, 1440, 1920 and 2560px, none at any width. Breakpoints:
+The design's four breakpoints are named variants in `globals.css`: `w1360`,
+`w1120`, `w980`, `w760`, plus `w981up` and `w1700up`. They exist because
+Tailwind's own `max-[1360px]:` compiles to `(width < 1360px)`, one pixel
+narrower than the `(max-width: 1360px)` the design is drawn to.
 
 - **1360px**: gutters drop to 40px, hero headline and media shrink.
-- **1120px**: promo cluster, "why", evidence, journey, FAQ and opportunity
-  rows stack; the 3-up card grids go 2-up.
-- **980px**: desktop nav swaps for the hamburger menu; hero stacks; the
-  featured track card and the 2-up track grid go full width.
-- **760px**: single column throughout, tighter type scale, 20px gutters,
-  carousel shows one card with working arrows and dots.
+- **1120px**: two-column blocks stack; 3-up card grids go 2-up.
+- **980px**: desktop nav swaps for the hamburger; hero stacks.
+- **760px**: single column throughout, tighter type, 20px gutters.
 
 Where a row stacks, the stacked children reset to `flex: 0 0 auto`; in a
 column, `flex-basis` would otherwise size their *height*.
 
-The "what you leave with" illustrations use a **container query** rather than a
-breakpoint: the big `01`–`06` numeral is pinned at the designed `left: 272px`
-while there's room and re-anchors to the right edge below 348px of card width,
-so it never collides with the shapes at any layout.
+Every two-column block is `flex: <design width> 1 <design width>px`, so the
+columns are pixel-exact at the 1440px design width and then share any extra
+space in the design's own ratio. Photo crops that were absolutely positioned
+at fixed offsets in Figma became `object-position` percentages computed from
+those offsets.
 
-Below 980px the promo cluster stacks with "Applications open" first, matching
-the desktop left-to-right order.
+## Where this departs from the static site it replaces
 
-## Track pages
+Each route was diffed against the old page's computed styles at 1700, 1440,
+1200, 1120, 1000, 980, 800, 760 and 390px. These are the differences that
+remain, all deliberate:
 
-Seven pages under `tracks/`, built from the Figma design
-**"Track Page: Cybersecurity & Digital Safety"** (node `2012:9321`), which is
-the only track screen that was pulled; the other four reuse its layout with
-their own content, as agreed.
+- **Arrow glyphs are about 2px wider.** U+2192 is absent from Nunito Sans. The
+  old site fell through to Segoe UI; this one falls through to next/font's
+  metric-matched fallback, which is what stops the layout shifting when the
+  font swaps.
+- **The marquee renders its track twice server-side** rather than cloning it
+  in JavaScript, so the strip is full before any script runs.
+- **Counters render their final value server-side**, then count up.
+- **The footer year is computed.**
+- Images stay plain `<img>` rather than `next/image`.
 
-Section order, matching the design: hero → *What you will learn* (six cards) →
-*How the N weeks run* (four phases) → **curriculum** → capstone band →
-*Who this is for* → tools → *The other six tracks* → final CTA → footer.
+Two quirks of the old stylesheet are reproduced rather than corrected, each
+with a comment in place saying so:
 
-Two sections are additions rather than transcriptions:
+- The footer's location label ships at 13px/500, because
+  `.footer__location span` outranked `.footer__label`.
+- The donation form's contribution `<select>` ships plain white with no
+  chevron, because its fill, border and chevron were written on
+  `.enquiry__select` (0,1,0) while `.enquiry select` (0,1,1) set background,
+  border and font just above. **Worth fixing deliberately** — a select with no
+  affordance is hard to spot as one.
 
-- **The curriculum** is what you asked for and has no counterpart in the design.
-  It is an accordion of five modules, each with its week range and three
-  outcomes, built from the tokens of the sections around it. The hero's second
-  button links down to it.
-- **The other six tracks** is a cross-link grid so each page leads to its
-  siblings rather than dead-ending.
+## Content provenance
 
-### Editing them
+**All track-page content except Cybersecurity's** is drafted to the shape of
+the Cybersecurity screen, which is the only track screen pulled from Figma.
+**Every track's curriculum modules are drafted**, Cybersecurity's included;
+`content/curriculum.md` is the readable copy of the same text. None of it has
+been checked against what is actually taught.
 
-The pages are plain static HTML, so serving them needs no build. They are
-generated so the seven stay identical in everything but content:
+The Figma file has body text only for the *first* accordion item in each
+group. The other "Why choose DILP?" panels and the FAQ answers were written
+from facts already stated elsewhere in the design. Replace them with approved
+copy before launch.
 
-```bash
-node tools/build-tracks.mjs
-```
+Every article is a write-up of a session that actually took place, with
+photography from the session itself. House style: no em-dashes in copy.
 
-Content lives in `tools/tracks.data.mjs`; the markup lives in
-`tools/build-tracks.mjs`. Edit the data, re-run, commit the output. Editing a
-generated file by hand works too, but the next run overwrites it.
+## Images
 
-### How they are linked from the landing page
+Figma exports came down at up to 4096px (about 153 MB). They are resized to
+the largest size the layout uses and saved as WebP. The originals are still in
+Figma if a larger size is ever needed.
 
-- Each track card's heading is a link that stretches over the whole card, so
-  clicking anywhere on it opens that track. The **Apply now** button sits above
-  the overlay and still goes to `#apply`.
-- The featured card's **See what you'll learn** goes to the Cybersecurity page.
-- The **Programmes** dropdown's seven items now go to the real pages, with each
-  track's length beside it.
-- The footer gained **All seven tracks** under PROGRAMME, matching the track
-  design's footer.
+The circular avatars are cropped from `gallery-4.webp`, the full cohort group
+photograph: ten different people, 160×160 each, framed on the face. No stock
+portraits remain. If you replace the group photo, re-cut them at 160×160.
 
-### Deviations from the design, and why
-
-- **Header.** The track design has a different nav (About Cedars · Our Work ·
-  Programmes · Impact · Get Involved, plus a Login button). The site's existing
-  header is reused instead, so the nav does not change between pages. Say the
-  word and both can move to the track design's version.
-- **"Download the curriculum"** became **"See the curriculum"**, linking to the
-  new section. There is no PDF to download; wire the button back up when there
-  is one.
-- **"Who this is for"** has a `#f0f1f3` fill behind the two cards in the design,
-  which would show as a grey stripe in the 24px gap. Rendered transparent.
-
-## Programme length
-
-**Every track runs 12 weeks.** This is set in one place, `WEEKS` in
-`tools/tracks.data.mjs`, and flows into each track page's ticker, hero meta,
-"How the 12 weeks run" heading, module week ranges and cross-links. The landing
-page states it in its own markup (ticker, hero, FAQ, opportunity card, track
-cards); those are hand-edited, so grep for `12 week` if the number ever changes.
-
-## The course catalogue
-
-Seven tracks, all 12 weeks, all onsite in Bonny Island:
-
-| Track | Tag | Hero image |
-| --- | --- | --- |
-| Cybersecurity & Digital Safety | Most applied-to | `track-featured.webp` |
-| Front-End Development | Core | `track-frontend-top.webp` |
-| Back-End Development | Core | `track-backend-top.webp` |
-| Product Design | Design | `track-design-top.webp` |
-| Graphic Design | Design | `gallery-6.webp` *(stand-in)* |
-| AI & Automation | Data | `gallery-1.webp` *(stand-in)* |
-| Data Analytics | Data | `track-data-top.webp` |
-
-Graphic Design and AI & Automation are reusing existing session photography as
-stand-ins; swap in track-specific shots when you have them. Nothing on the site
-marks which cohort a track came from.
-
-## Headshots
-
-The circular avatars, four in the hero's "200+" row, two on the testimonials
-and five in the closing band, are cropped from `gallery-4.webp`, the full
-cohort group photograph. Ten different people, 160×160 each, framed on the
-face. No stock portraits remain on the site.
-
-If you replace the group photo, re-cut them: the crop boxes are recorded in
-this file's history, or pick fresh ones and export at 160×160.
+Graphic Design and AI & Automation reuse existing session photography as
+stand-ins; swap in track-specific shots when you have them.
 
 ## Logo
 
-`assets/img/dilp-logo.png` is the supplied wordmark trimmed to its ink
-(217x93 → **186x68**, transparent), used in both the header and the footer.
-Sizing is by height with `width: auto`, so swapping in an SVG later needs no
-CSS change, just the two `src`s.
+`dilp-logo.png` is the supplied wordmark trimmed to its ink (217×93 →
+186×68, transparent), used in the header and the footer. Sizing is by height
+with `width: auto`, so swapping in an SVG later needs no CSS change.
 
-The mark is amber, so on the white header it sits on a **brand-blue (#0040A1)
-plate** (`.logo__plate`): padding `7px 12px`, radius `12px`, logo `30px` tall,
-and the plate lightens to `--blue-5` on hover with the rest of the link. The
-dark footer already gives contrast, so the plate background is removed there
-and the logo runs at `32px`. If the file ever goes missing, `setUpLogos()` in
-`script.js` swaps in a text wordmark rather than showing a broken image.
+The mark is amber, so on the white header it sits on a brand-blue plate that
+lightens on hover. The dark footer already gives contrast, so the plate is
+dropped there and the logo runs at 32px. If the file goes missing, `Logo.jsx`
+swaps in a text wordmark rather than showing a broken image.
 
 ## Video
 
 The lightbox plays Vimeo **1223765380** ("Directors Message"). The id lives in
-one place, `data-vimeo` on `<div class="lightbox">`, and `vimeoEmbedUrl()` in
-`script.js` builds the player URL with the same parameters as the supplied
-embed code (`badge=0&autopause=0&player_id=0&app_id=58479`) plus
-`autoplay=1&title=0&byline=0&portrait=0`. A bare id, a `vimeo.com/123456789`
-URL, or an unlisted `vimeo.com/123456789/abcdef` URL all parse.
+one place and the player URL is built with the same parameters as the supplied
+embed code, plus `autoplay=1&title=0&byline=0&portrait=0`. A bare id, a
+`vimeo.com/123456789` URL and an unlisted `vimeo.com/123456789/abcdef` URL all
+parse.
 
-The iframe is created on open and removed on close, so the video stops when the
-lightbox is dismissed. The frame is `4 / 3` to match the source (the supplied
-embed uses `padding-top: 75%`), and `.lightbox__inner` is capped by the viewport
-height as well as its 920px width so a 4:3 player always fits on screen.
+The iframe is created on open and removed on close, so the video stops when
+the lightbox is dismissed. The frame is 4:3 to match the source, and the inner
+box is capped by the viewport height as well as its 920px width, so a 4:3
+player always fits on screen.
 
-## Other things to fill in
+## Still to fill in
 
-- **Links.** Every CTA points at the `#apply` section or
-  `mailto:hello@cedarsprohub.com`. Swap in the real application form,
-  partnership form and privacy/terms URLs.
-- **Track quiz.** "Take the 2-minute quiz" currently jumps to the tracks
-  section; point it at the quiz when it exists.
+- **Links.** Swap in the real application form and the privacy/terms URLs.
+- **The USD Paystack link**, in `lib/site.js`.
+- **Track quiz.** "Take the 2-minute quiz" jumps to the tracks section; point
+  it at the quiz when it exists.
+- **"See the curriculum"** replaced "Download the curriculum" because there is
+  no PDF. Wire it back up when there is one.
 
-## Copy written to fill gaps in the design
-
-**All track-page content except Cybersecurity's.** The Figma file was only read
-for the Cybersecurity screen, so the outcomes, phase blurbs, capstone paragraph,
-tools and the "good fit" line for the other six tracks are drafted to match its
-shape. **Every track's curriculum modules are drafted**, including
-Cybersecurity's; see `content/curriculum.md`, which is the readable copy of the
-same text in `tools/tracks.data.mjs`. None of it has been checked against what
-is actually taught.
-
-
-The Figma file only has body text for the *first* accordion item in each group.
-The other three "Why choose DILP?" panels and five FAQ answers were written from
-facts already stated elsewhere in the design (12 weeks, Bonny Island, no cost,
-capstone project, 97 applications → 44 admitted, the five-step journey). Replace
-them with approved copy before launch.
-
-The announcement ticker repeats three messages in Figma; three more were added
-from on-page copy ("MENTOR-LED · PROJECT-BASED", "FIVE TRACKS TO CHOOSE FROM",
-"DELIVERED BY CEDARS PRODUCTIVITY CENTRE") so the loop reads well at any width.
-
-## Two inconsistencies carried over from the design
-
-1. The stats block has **two "32 GRADUATED" tiles**: one in the 2×2 grid and
-   one full-width below it. Built as designed; delete the second tile or give it
-   its own metric.
-2. The announcement bar says **12 WEEKS** while the hero and FAQ say **fourteen
-   weeks**, and the track cards list both 12 and 14. Left as-is in each place.
-
-## Images
-
-Figma exports came down at up to 4096px (≈153 MB total). They are resized to the
-largest size the layout uses and saved as WebP, 1.9 MB for the whole page. The
-originals are still in Figma if a larger size is ever needed.
-# DILP-Official-Website
-# DILP-Official-Website
-# DILP-Official-Website
-# DILP-Official-Website
-# DILP-Official-Website
+Two inconsistencies the earlier build carried over from the design, the
+duplicate "32 GRADUATED" tile and the 12-versus-fourteen weeks split, are both
+resolved: the stats block holds four distinct figures and nothing on the site
+says fourteen.
