@@ -1,5 +1,5 @@
 import Button from '@/components/Button';
-import { TRACK_COUNT, TRACK_COUNT_WORD } from '@/lib/site';
+import { TRACK_COUNT_WORD } from '@/lib/site';
 
 const AVATARS = [1, 2, 3, 4];
 
@@ -19,16 +19,14 @@ export default function Hero() {
           </h1>
 
           <p className="w-[560px] max-w-full text-xl font-medium text-text-8 w760:text-[17px]">
-            Twelve weeks of practical training, mentorship and a capstone project, so you finish with a
-            skill you can use and work you can show.
+            A hands-on, project-based program that equips participants with practical digital, AI and
+            leadership skills to solve real-world problems, build careers, and lead positive change in
+            their communities.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
             <Button href="#tracks" variant="blue" size="lg">
               Explore the {TRACK_COUNT_WORD} tracks
-            </Button>
-            <Button href="#tracks" variant="outline" size="lg">
-              Compare the {TRACK_COUNT} tracks
             </Button>
           </div>
 

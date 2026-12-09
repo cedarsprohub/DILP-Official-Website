@@ -22,7 +22,9 @@ export default function Footer() {
 
           <nav className="flex flex-col gap-3.5 w760:w-[calc(50%-14px)]" aria-label="Explore">
             <span className={LABEL}>EXPLORE</span>
-            <Link href="/#why" className={COL_LINK}>About Cedars</Link>
+            {/* The only link in this column that leaves the DILP site: it
+                goes to the centre's own website. */}
+            <a href="https://www.cedarsprohub.com" className={COL_LINK}>About Cedars</a>
             <Link href="/#impact" className={COL_LINK}>Our Work</Link>
             <Link href="/#tracks" className={COL_LINK}>Programmes</Link>
           </nav>
@@ -65,17 +67,6 @@ export default function Footer() {
               <span className="text-[13px] font-medium text-dark-text">
                 Bonny Island, Rivers State, Nigeria
               </span>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {['Accredited provider', 'Mentor-led'].map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-[var(--radius-pill)] border border-text-8 px-2.5 py-1.5 text-[10px] font-medium text-dark-muted-2"
-                >
-                  {chip}
-                </span>
-              ))}
             </div>
           </div>
         </div>
