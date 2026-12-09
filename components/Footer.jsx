@@ -1,18 +1,11 @@
 import Link from 'next/link';
 import Logo from './Logo';
-import { CONTACT_EMAIL, TRACK_COUNT_WORD } from '@/lib/site';
+import SocialIcon from './SocialIcon';
+import { CONTACT_EMAIL, TRACK_COUNT_WORD, SOCIALS } from '@/lib/site';
 
 const COL_LINK =
   'text-[13px] font-medium text-dark-text transition-colors duration-[180ms] ease-(--ease-brand) hover:text-yellow-6';
 const LABEL = 'text-[10px] font-semibold tracking-[1.2px] text-yellow-6';
-
-const SOCIALS = [
-  ['Facebook', 'f'],
-  ['LinkedIn', 'in'],
-  ['X', 'X'],
-  ['Instagram', 'ig'],
-  ['YouTube', 'yt'],
-];
 
 export default function Footer() {
   return (
@@ -94,14 +87,16 @@ export default function Footer() {
             © {new Date().getFullYear()} Cedars Productivity Centre. All rights reserved.
           </p>
           <div className="flex gap-2.5">
-            {SOCIALS.map(([label, mark]) => (
+            {SOCIALS.map((social) => (
               <a
-                key={label}
-                href="#"
-                aria-label={label}
-                className="grid size-8 place-items-center rounded-[50%] bg-dark-chip text-[11px] font-semibold text-dark-text transition-[background-color,color,transform] duration-200 ease-(--ease-brand) hover:-translate-y-[3px] hover:bg-yellow-6 hover:text-yellow-ink-strong"
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.name} (opens in a new tab)`}
+                className="grid size-8 place-items-center rounded-[50%] bg-dark-chip text-dark-text transition-[background-color,color,transform] duration-200 ease-(--ease-brand) hover:-translate-y-[3px] hover:bg-yellow-6 hover:text-yellow-ink-strong"
               >
-                {mark}
+                <SocialIcon name={social.icon} className="size-4" />
               </a>
             ))}
           </div>
