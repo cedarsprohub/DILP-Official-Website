@@ -67,10 +67,12 @@ export default function Partner() {
                 aria-hidden="true"
                 className="size-[52px] transition-[scale,rotate] duration-300 ease-(--ease-brand) group-hover:scale-[1.08] group-hover:-rotate-6"
               />
-              <h3 className="font-display text-lg leading-[25px] font-bold tracking-[-0.3px] text-black">
-                {pillar.title}
-              </h3>
-              <p className="text-sm font-medium text-text-7">{pillar.copy}</p>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="font-display text-lg leading-[25px] font-bold tracking-[-0.3px] text-black">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm font-medium text-text-7">{pillar.copy}</p>
+              </div>
             </Reveal>
           ))}
         </div>

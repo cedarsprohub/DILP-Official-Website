@@ -37,8 +37,10 @@ export default function LeaveWith() {
           index={0}
           className={`${CARD} dc--1`}
         >
-          <h3 className="font-alt text-xl leading-[1.4] font-semibold">Digital Capability</h3>
-          <p className="text-[13px] leading-[22px] opacity-[0.82]">You finish knowing the tools your track runs on well enough to use them without a tutorial open.</p>
+          <div className="flex flex-col gap-1.5">
+            <h3 className="font-alt text-xl leading-[1.4] font-semibold">Digital Capability</h3>
+            <p className="text-[13px] leading-[22px] opacity-[0.82]">You finish knowing the tools your track runs on well enough to use them without a tutorial open.</p>
+          </div>
 
           <div className={ART} aria-hidden="true">
             <svg className="dc-art dc-art--1" viewBox="0 0 140 132" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
@@ -64,8 +66,10 @@ export default function LeaveWith() {
           index={1}
           className={`${CARD} dc--2`}
         >
-          <h3 className="font-alt text-xl leading-[1.4] font-semibold">Innovation & Problem-Solving</h3>
-          <p className="text-[13px] leading-[22px] opacity-[0.82]">Most problems people bring you are described wrong. You learn to find the real one before you start building.</p>
+          <div className="flex flex-col gap-1.5">
+            <h3 className="font-alt text-xl leading-[1.4] font-semibold">Innovation & Problem-Solving</h3>
+            <p className="text-[13px] leading-[22px] opacity-[0.82]">Most problems people bring you are described wrong. You learn to find the real one before you start building.</p>
+          </div>
 
           <div className={ART} aria-hidden="true">
             <svg className="dc-art dc-art--2" viewBox="0 0 140 132" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
@@ -91,8 +95,10 @@ export default function LeaveWith() {
           index={2}
           className={`${CARD} dc--3`}
         >
-          <h3 className="font-alt text-xl leading-[1.4] font-semibold">Leadership & Character</h3>
-          <p className="text-[13px] leading-[22px] opacity-[0.82]">You get put in charge of something small, and you find out what you do when the team disagrees with you.</p>
+          <div className="flex flex-col gap-1.5">
+            <h3 className="font-alt text-xl leading-[1.4] font-semibold">Leadership & Character</h3>
+            <p className="text-[13px] leading-[22px] opacity-[0.82]">You get put in charge of something small, and you find out what you do when the team disagrees with you.</p>
+          </div>
 
           <div className={ART} aria-hidden="true">
             <svg className="dc-art dc-art--3" viewBox="0 0 140 132" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
@@ -122,8 +128,10 @@ export default function LeaveWith() {
           index={3}
           className={`${CARD} dc--4`}
         >
-          <h3 className="font-alt text-xl leading-[1.4] font-semibold">Professional Readiness</h3>
-          <p className="text-[13px] leading-[22px] opacity-[0.82]">Turning up on time. Writing a clear update. Saying when you’re stuck. The things that decide whether people want to work with you again.</p>
+          <div className="flex flex-col gap-1.5">
+            <h3 className="font-alt text-xl leading-[1.4] font-semibold">Professional Readiness</h3>
+            <p className="text-[13px] leading-[22px] opacity-[0.82]">Turning up on time. Writing a clear update. Saying when you’re stuck. The things that decide whether people want to work with you again.</p>
+          </div>
 
           <div className={ART} aria-hidden="true">
             <svg className="dc-art dc-art--4" viewBox="0 0 140 132" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
@@ -145,8 +153,10 @@ export default function LeaveWith() {
           index={4}
           className={`${CARD} dc--5`}
         >
-          <h3 className="font-alt text-xl leading-[1.4] font-semibold">Entrepreneurship & Financial Literacy</h3>
-          <p className="text-[13px] leading-[22px] opacity-[0.82]">Where the money comes from, and why most good ideas run out of it before they work. Useful whether you start something or join something.</p>
+          <div className="flex flex-col gap-1.5">
+            <h3 className="font-alt text-xl leading-[1.4] font-semibold">Entrepreneurship & Financial Literacy</h3>
+            <p className="text-[13px] leading-[22px] opacity-[0.82]">Where the money comes from, and why most good ideas run out of it before they work. Useful whether you start something or join something.</p>
+          </div>
 
           <div className={ART} aria-hidden="true">
             <svg className="dc-art dc-art--5" viewBox="0 0 140 132" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
@@ -168,8 +178,10 @@ export default function LeaveWith() {
           index={5}
           className={`${CARD} dc--6`}
         >
-          <h3 className="font-alt text-xl leading-[1.4] font-semibold">Practical Application</h3>
-          <p className="text-[13px] leading-[22px] opacity-[0.82]">By week twelve you’ve built something an organisation asked for. That’s the part people ask you about later.</p>
+          <div className="flex flex-col gap-1.5">
+            <h3 className="font-alt text-xl leading-[1.4] font-semibold">Practical Application</h3>
+            <p className="text-[13px] leading-[22px] opacity-[0.82]">By week twelve you’ve built something an organisation asked for. That’s the part people ask you about later.</p>
+          </div>
 
           <div className={ART} aria-hidden="true">
             <svg className="dc-art dc-art--6" viewBox="0 0 140 132" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">

@@ -40,9 +40,7 @@ export default function ArticlesHub() {
             <div className="flex min-w-0 flex-auto flex-col gap-3.5 w1120:flex-[0_0_auto]">
               <span className="text-sm font-semibold text-blue-6">ARTICLES</span>
               <h1 className="font-display text-[66px] leading-[1.08] font-extrabold text-ink w980:text-[48px] w760:text-[34px]">
-                Stories from
-                <br />
-                <span className="text-blue-6">the programme</span>
+                Articles
                 <span
                   aria-hidden="true"
                   className="ml-2 inline-block size-3.5 rounded-[50%] bg-yellow-6 align-middle"
@@ -64,7 +62,7 @@ export default function ArticlesHub() {
                 <span className="text-sm text-white">{feature.featuredMeta}</span>
               </div>
 
-              <div className="flex flex-col gap-[18px] text-white">
+              <div className="flex flex-col gap-2.5 text-white">
                 <h2 className="font-display text-[44px] leading-[1.14] font-extrabold w980:text-[34px] w760:text-[27px]">
                   <Link
                     href={`/articles/${feature.slug}`}

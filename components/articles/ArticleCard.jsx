@@ -57,18 +57,21 @@ export default function ArticleCard({ article, index = 0 }) {
           <span className="text-text-6">{readTime}</span>
         </div>
 
-        <h3 className="font-display text-[25px] leading-[1.25] font-extrabold text-ink">
-          {published ? (
-            /* The pseudo-element stretches the link over the whole card. */
-            <Link href={href} className="text-inherit after:absolute after:inset-0 after:z-1 after:content-['']">
-              {title}
-            </Link>
-          ) : (
-            title
-          )}
-        </h3>
+        {/* Title and summary sit closer together than the rest of the card. */}
+        <div className="flex flex-col gap-1.5">
+          <h3 className="font-display text-[25px] leading-[1.25] font-extrabold text-ink">
+            {published ? (
+              /* The pseudo-element stretches the link over the whole card. */
+              <Link href={href} className="text-inherit after:absolute after:inset-0 after:z-1 after:content-['']">
+                {title}
+              </Link>
+            ) : (
+              title
+            )}
+          </h3>
 
-        <p className="text-base leading-[1.4] text-text-7">{summary}</p>
+          <p className="text-base leading-[1.4] text-text-7">{summary}</p>
+        </div>
 
         <div className="flex items-center justify-between gap-3 pt-1.5">
           {published ? (

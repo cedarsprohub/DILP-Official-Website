@@ -38,18 +38,21 @@ export default function Tracks() {
               </div>
 
               <div className="flex flex-1 flex-col gap-4 px-6 py-5">
-                <h3 className="font-alt text-xl leading-[1.25] font-semibold text-ink w760:text-[21px]">
-                  {/* The heading link stretches over the whole card, so
-                      clicking anywhere opens the track. */}
-                  <Link
-                    href={`/tracks/${card.slug}`}
-                    className="text-inherit transition-colors after:absolute after:inset-0 after:z-1 after:content-[''] group-hover/card:text-blue-6"
-                  >
-                    {card.name}
-                  </Link>
-                </h3>
+                {/* Title and blurb sit closer together than the meta row below. */}
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="font-alt text-xl leading-[1.25] font-semibold text-ink w760:text-[21px]">
+                    {/* The heading link stretches over the whole card, so
+                        clicking anywhere opens the track. */}
+                    <Link
+                      href={`/tracks/${card.slug}`}
+                      className="text-inherit transition-colors after:absolute after:inset-0 after:z-1 after:content-[''] group-hover/card:text-blue-6"
+                    >
+                      {card.name}
+                    </Link>
+                  </h3>
 
-                <p className="text-[13px] leading-[22px] text-text-8">{card.blurb}</p>
+                  <p className="text-[13px] leading-[22px] text-text-8">{card.blurb}</p>
+                </div>
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
                   <MetaPill items={META} tight />

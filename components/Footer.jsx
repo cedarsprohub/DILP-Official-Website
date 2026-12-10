@@ -22,25 +22,25 @@ export default function Footer() {
 
           <nav className="flex flex-col gap-3.5 w760:w-[calc(50%-14px)]" aria-label="Explore">
             <span className={LABEL}>EXPLORE</span>
-            {/* The only link in this column that leaves the DILP site: it
-                goes to the centre's own website. */}
-            <a href="https://www.cedarsprohub.com" className={COL_LINK}>About Cedars</a>
-            <Link href="/#impact" className={COL_LINK}>Our Work</Link>
-            <Link href="/#tracks" className={COL_LINK}>Programmes</Link>
+            {/* Every footer link opens in a new tab. This one also leaves the
+                DILP site for the centre's own website. */}
+            <a href="https://www.cedarsprohub.com" target="_blank" rel="noopener noreferrer" className={COL_LINK}>About Cedars</a>
+            <Link href="/#impact" target="_blank" rel="noopener noreferrer" className={COL_LINK}>Our Work</Link>
+            <Link href="/#tracks" target="_blank" rel="noopener noreferrer" className={COL_LINK}>Programmes</Link>
           </nav>
 
           <nav className="flex flex-col gap-3.5 w760:w-[calc(50%-14px)]" aria-label="Programme">
             <span className={LABEL}>PROGRAMME</span>
-            <Link href="/#impact" className={COL_LINK}>Impact</Link>
-            <Link href="/get-involved" className={COL_LINK}>Get Involved</Link>
-            <Link href="/#tracks" className={COL_LINK}>All {TRACK_COUNT_WORD} tracks</Link>
+            <Link href="/#impact" target="_blank" rel="noopener noreferrer" className={COL_LINK}>Impact</Link>
+            <Link href="/get-involved" target="_blank" rel="noopener noreferrer" className={COL_LINK}>Get Involved</Link>
+            <Link href="/#tracks" target="_blank" rel="noopener noreferrer" className={COL_LINK}>All {TRACK_COUNT_WORD} tracks</Link>
           </nav>
 
           <nav className="flex flex-col gap-3.5 w760:w-[calc(50%-14px)]" aria-label="Leadership">
             <span className={LABEL}>LEADERSHIP</span>
-            <Link href="/articles" className={COL_LINK}>Articles</Link>
-            <Link href="/privacy" className={COL_LINK}>Privacy Policy</Link>
-            <Link href="/terms" className={COL_LINK}>Terms of Use</Link>
+            <Link href="/articles" target="_blank" rel="noopener noreferrer" className={COL_LINK}>Articles</Link>
+            <Link href="/privacy" target="_blank" rel="noopener noreferrer" className={COL_LINK}>Privacy Policy</Link>
+            <Link href="/terms" target="_blank" rel="noopener noreferrer" className={COL_LINK}>Terms of Use</Link>
           </nav>
 
           <div className="flex w-[300px] flex-col gap-4 w760:w-full">
